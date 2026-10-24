@@ -24,10 +24,12 @@ The primary ecosystem website operates as a high-performance, dependency-light *
   - Dynamic navigation state: Desktop navbar, mobile sidebar drawer, and About Rationale CTA buttons automatically transition between `"Join oU1TS"` / `"Login"` (`#auth`) and `"Profile"` (`#profile`).
 - **Profile Window Switcher & Initiatives Metrics Dashboard:**
   - Centered card-deck placement & pick-up animations (`placeDownOnCard`, `pickUpOffCard`) stacked via CSS Grid (`grid-template-areas: "card"`).
-  - Real-time telemetry dashboard covering **13 primary initiatives** (Resource Archive, Question Bank, Academic Scheduler, Notice Board, Blood Donation, Dev Lab, Faculty Directory, Student Forum, Lost & Found, Campus Transit, Internship Portal, Event Radar, Course Reviews).
+  - Real-time telemetry dashboard covering enrolled ecosystem initiatives (Projects Hub, Event Raids, Resource Archive, Question Bank, etc.).
+  - Tag-driven visibility: Cards are dynamically filtered to display only initiatives registered under the active user's `project_tags` profile array in Supabase.
+  - Live cross-project child database telemetry: Directly queries and aggregates live child project tables from the central Supabase database instance (`portal_resources` and `stars` for Projects Hub; `event_submissions` and `event_roles` for Event Raids), with unmigrated initiatives displaying development roadmap status.
   - Domain-specific KPIs, health score progress indicators, operational status badges (`Operational`, `Beta Testing`, `In Development`), and direct launch links.
-  - Database-backed via `public.project_metrics` with seamless offline fallback to client baseline telemetry.
-  - **Mobile Initiatives Gallery Carousel & Directory Jump Modal:** Responsive single-card carousel view on mobile displays (`< 768px`) with touch-friendly previous/next buttons and serial counter (`X / 13`). Features a full-screen directory modal (`#metricsJumpModal`) with background scroll locking (`body.modal-open`) allowing instant jumping to any initiative.
+  - Dynamic aggregate telemetry statistics (`#aggActiveCount`, `#aggSystemHealth`, `#aggMonthlyImpact`) calculated across visible, enrolled initiatives.
+  - **Mobile Initiatives Gallery Carousel & Directory Jump Modal:** Responsive single-card carousel view on mobile displays (`< 768px`) with touch-friendly previous/next buttons and serial counter. Features a full-screen directory modal (`#metricsJumpModal`) with background scroll locking (`body.modal-open`) allowing instant jumping to any initiative.
   - **Responsive Protruding Action Switchers:** Elevated top-right protruding action buttons (`#profileSwitchToDashboardBtn`, `#dashboardSwitchToProfileBtn`) on mobile cards for rapid window switching, and single-row aggregate telemetry metrics for wider viewports (`>= 640px`).
 - **OAuth 2.0 PKCE Flow & Deadlock-Free Auth Coordination:**
   - Full OAuth 2.0 PKCE code exchange (`exchangeCodeForSession`) for Google sign-in callbacks.

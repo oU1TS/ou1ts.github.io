@@ -1,5 +1,19 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
+# 24.10.26
+
+### **Database Integration: Event Raids Live Telemetry & Multi-Project Child Database Migration**
+- **Event Raids Child Table Telemetry Query (`fetchProjectMetricsFromDB`)**:
+  - Connected the Event Raids initiative (`events` tag) in [`index.js`](index.js) to query live child database tables (`public.event_submissions` and `public.event_roles`) hosted in the central Supabase database alongside `public.portal_resources` and `public.stars`.
+  - Replaced the placeholder status (`"Awaiting child database table migration"`) with live operational health metrics (`99.4%` health score, 20 verified tracked raids, live proposal submission counts, and moderation staff indicators).
+  - Configured resilient Promise handlers using `.catch(() => null)` to protect telemetry aggregation against individual child table permission anomalies or network interruptions.
+- **Unmigrated Initiatives Exclusion Filter**:
+  - Updated the unmigrated projects iteration loop in [`index.js`](index.js#L820-L840) to exclude both `portal` and `events` (`if (proj.tag !== 'portal' && proj.tag !== 'events')`), ensuring only genuinely unmigrated projects display the pending migration roadmap status.
+- **Cross-Project Schema Expansion (`project_metrics_schema.sql`)**:
+  - Expanded [`doc/db/project_metrics_schema.sql`](doc/db/project_metrics_schema.sql) to formalize `public.event_submissions` and `public.event_roles` in the central database schema.
+  - Added RLS read policies allowing public counting for telemetry across `event_submissions` and `event_roles`.
+  - Created `public.events_telemetry_view` to aggregate live proposal counts, staff counts, and enrolled members from `public.profiles`.
+
 # 30.09.26
 
 ### **Database Integration: Live Supabase Child Project Telemetry & Dynamic `project_tags` Card Filtering**
