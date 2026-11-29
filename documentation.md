@@ -33,9 +33,9 @@ The oU1TS ecosystem operates as a lightweight, performance-focused **Single Page
 - **Desktop (>= 1000px):** Compact 4-row horizontal scroller (`grid-auto-columns: 142px; gap: 10px;`) constrained to a centralized `max-width: 1000px` with reduced inter-button gaps.
 - **Mobile (< 992px):** Arranged in a **4x3 grid** with scaled cells (`110px` tall).
 - **Infinite Carousel Loop:** The projects list is rendered as three cloned sets (`[Copy 1][Copy 2][Copy 3]`). Scrolling is seamlessly repositioned at boundary crossings.
-- **Inertial Momentum:** Dragging calculates scroll displacement velocity. On release, a recursive frame decay loop (`velocity *= 0.95`) glides the grid smoothly to a stop.
+- **Inertial Momentum (Drag & Arrow Navigation):** Dragging calculates scroll displacement velocity; on release, `startInertia()` glides the grid to a stop (`friction = 0.95`). Clicking `#prevArrow` or `#nextArrow` invokes `triggerArrowInertia(direction)` (`impulse = 16`, `maxVelocity = 45`) to feed into the same smooth inertial glide loop.
 - **Overlaid Controls:** Circular chevron navigations (`#prevArrow` and `#nextArrow`) sit on the outer gutters, remaining fixed on screen while cells slide beneath.
-- **Initiative Detail Modal (`#initiativeDetailModal`):** Clicking any squircle button opens a compact glassmorphic modal showcasing the initiative's background image from `doc/image/`, category badge, motto, description, primary website button, and related platform links (Facebook, Discord, WhatsApp, Telegram, GitHub).
+- **Initiative Detail Modal (`#initiativeDetailModal`):** Clicking any squircle button opens a compact glassmorphic modal showcasing the initiative's background image from `doc/image/`, category badge, motto, description, primary website button, and related platform links (Facebook, Discord, WhatsApp, Telegram, GitHub). All 18 active WhatsApp community groups are wired directly via `chat.whatsapp.com` invite links.
 
 ### 3. Hardware-Accelerated Section Transitions
 - Sections transition using a performant custom timing matching the home header intro (`sectionFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1)`).
@@ -78,9 +78,10 @@ The oU1TS ecosystem operates as a lightweight, performance-focused **Single Page
 - Standard navbar links transition to a mobile hamburger toggle button on touch displays.
 - Clicking the hamburger slides out a high-blur sidebar drawer (`.sidebar-menu`) with a backdrop overlay.
 
-### 10. Global Scrollbar Hiding & Section Spacing Normalization
-- Visual scrollbars are hidden globally (`scrollbar-width: none` and `::-webkit-scrollbar { display: none; }`) while standard touch gestures, trackpads, and mouse wheel actions remain fully interactive.
-- Section header gap spacing normalized across the Projects and About sections for consistent visual rhythm on mobile and desktop viewports.
+### 10. Minimal Borderless About Page & Global Scrollbar Hiding
+- **Minimal About Design (`#about`):** `#about .section-title` renders a solid `--text-primary` heading without gradient fills, while `.rationale-card`, `.about-card`, `.rationale-join-btn`, `.support-btn`, and `.about-footer-link` omit borders, heavy shadows, and card backgrounds.
+- **Social Ecosystem Links:** Includes Facebook, Telegram, GitHub, Reddit, Discord, and the `oU1TS Community` WhatsApp group link.
+- **Global Scrollbar Hiding & Spacing:** Visual scrollbars are hidden globally (`scrollbar-width: none` and `::-webkit-scrollbar { display: none; }`) while standard touch gestures, trackpads, and mouse wheel actions remain fully interactive. Section header gap spacing is normalized across Projects and About sections.
 
 ---
 
@@ -125,26 +126,17 @@ The oU1TS ecosystem operates as a lightweight, performance-focused **Single Page
 
 Accessible via the Profile Card window switcher button (`<` left chevron):
 
-### 1. Contextual Domain Metrics Registry
-Pre-configured for all **13 primary ecosystem initiatives**:
-- **Resource Archive:** Materials Served (`1,420+`), Active Users/Mo (`3.8k`), Uptime (`99.9%`), Storage Used (`48 GB`).
-- **Question Bank:** Papers Indexed (`680+`), Solutions Verified (`92%`), Monthly Downloads (`12.4k`), Contributors (`45`).
-- **Academic Scheduler:** Schedules Built (`850+`), Conflict Accuracy (`99.4%`), Routine Views (`5.2k`), Supported Depts (`8`).
-- **Notice Board:** Daily Syncs (`96`), Avg Latency (`< 2 min`), Subscribers (`2.1k`), Channels (`Telegram, Web`).
-- **Blood Donation:** Verified Donors (`340+`), Urgent Matches (`89`), Avg Response Time (`14 min`), Blood Groups (`8/8 Covered`).
-- **Dev Lab:** Active Projects (`18`), Git Commits/Mo (`420+`), Student Builders (`62`), Open PRs (`7`).
-- **Faculty Directory:** Faculty Profiles (`165`), Consultation Hours (`Updated`), Searches (`4.1k/mo`), Accuracy (`98%`).
-- **Student Forum:** Active Threads (`512`), Daily Posts (`130+`), Active Members (`1.2k`), Spam Block Rate (`99.8%`).
-- **Lost & Found:** Items Reported (`210`), Return Rate (`76%`), Student IDs Reunited (`142`), Active Cases (`8`).
-- **Campus Transit:** Routes Mapped (`6`), Daily Commuters (`640+`), Schedule Tracking (`In Progress`), Active Drivers (`Pending`).
-- **Internship Portal:** Job Listings (`94`), Partner Companies (`32`), Applications (`410+`), Placements (`28`).
-- **Event Radar:** Events Hosted (`46`), RSVP Count (`1.8k`), Active Clubs (`14`), Upcoming Events (`3`).
-- **Course Reviews:** Courses Reviewed (`42`), Peer Reviews (`280+`), Moderation (`100%`), Dept Coverage (`4/8`).
+### 1. Tag-Driven Visibility & Cross-Project Registry
+- **Profile Tag Filtering (`getVisibleInitiatives`):** Dashboard cards, mobile carousel items, and the quick-jump directory modal strictly render only child initiatives listed in the logged-in user's `public.profiles.project_tags` array (excluding `'root'`). Unauthenticated visitors or root-only users see a glassmorphic empty state (`.empty-initiatives-state`).
+- **Dynamic Aggregate Counters:** `#aggActiveCount`, `#aggSystemHealth`, `#aggMonthlyImpact`, and `#aggOpenEco` dynamically calculate totals across the user's visible, enrolled initiatives.
+- **Ecosystem Roster:** Covers **22 initiatives** across core portals (`Projects Hub`, `Resource Archive`, `Courses Mastery`, `Question Bank`, `Academic Scheduler`, `Dev lab`, `English Speaking`, `Event Raids`, `Job Hunters`, `Blood Donation`, `Gym Bros`, `Bus Tracker`, `Wiki`) and community wings (`CS_Debug`, `Olympiad Prep Zone`, `Penguins Cafe`, `AI & ML Discussions`, `IoT & Robotics`, `UITS Researchers`, `Esports Alliance`, `Project Planning`, `Admin Help`).
 
-### 2. Database Schema & Live Telemetry
-- Database table: `public.project_metrics` (see [`doc/db/project_metrics_schema.sql`](doc/db/project_metrics_schema.sql)).
-- RLS Policy: Public read access (`FOR SELECT USING (true)`), write restricted to `service_role`.
-- Frontend gracefully falls back to client baseline telemetry if unseeded or network is unavailable.
+### 2. Live Child Table Telemetry & Database Views
+- **Central Supabase Architecture:** Queries live child project tables directly in the shared Supabase database rather than synthetic mock tables (see [`doc/db/project_metrics_schema.sql`](doc/db/project_metrics_schema.sql)):
+  - **Projects Hub (`portal`):** Queries `public.portal_resources` and `public.stars` (backed by `public.portal_telemetry_view`).
+  - **Event Raids (`events`):** Queries `public.event_submissions` and `public.event_roles` (backed by `public.events_telemetry_view`), protected with `.catch(() => null)` resilience.
+  - **Unmigrated Child Projects:** Initiatives awaiting child table migration display an `"In Development"` roadmap status.
+- **RLS Policy:** Public read/count access (`FOR SELECT USING (true)`) on telemetry tables, with writes restricted to authorized roles / `service_role`.
 
 ---
 
@@ -162,9 +154,9 @@ Pre-configured for all **13 primary ecosystem initiatives**:
 - Deploys static artifacts using `actions/deploy-pages@v4`.
 - Accompanied by [`.nojekyll`](.nojekyll) to suppress default Jekyll build overwrites.
 
-### 3. Netlify Deployment (`netlify.toml`)
-- Triggers `node scripts/build-env.js` on every build command.
-- Serves from repository root with zero container dependencies.
+### 3. Netlify Deployment & Domain Redirection (`netlify.toml`, `index.html`)
+- Triggers `node scripts/build-env.js` on every build command and serves from repository root with zero container dependencies.
+- An inline redirect script in `index.html` checks `window.location.hostname === 'ou1ts.netlify.app'` and redirects traffic via `window.location.replace` to `https://ou1ts.github.io` while preserving pathname (with `.html` normalization), search query parameters, and hash fragments.
 
 ---
 
@@ -187,7 +179,19 @@ The background starfield and floating bubbles dynamically adapt when toggling Da
 
 ## 📜 Version History
 
-### **v4.2.0 (Multi-Project Live Database Telemetry & Profile Tag-Driven Card Visibility Milestone)**
+### **v4.3.0 (Initiatives Expansion, Detail Modal, Inertial Arrows & Minimal About Page)**
+- **22-Initiative Roster & Artwork Mapping (`primaryProjects`):**
+  - Expanded the ecosystem grid from 13 to **22 initiatives** adding `CS_Debug`, `Olympiad Prep Zone`, `Penguins Cafe`, `AI & ML Discussions`, `IoT & Robotics`, `UITS Researchers`, `Esports Alliance`, `Project Planning`, and `Admin Help`.
+  - Mapped background artwork from `doc/image/` (`UITS Qbank.webp`, `UITS_Event_Raiders.webp`, `Olympiad Prep Zone UITS.webp`, `Penguins_Cafe_UITS.webp`, `UITSesportsAlliance.webp`, `UITS_Job_Hunters.jpg`, `CS_debug.webp`, `uits_course_mastery-logo.webp`) and wired 18 `chat.whatsapp.com` group invite links.
+- **Initiative Detail Modal (`#initiativeDetailModal`) & Compact Desktop Grid:**
+  - Replaced direct squircle redirects with `<button type="button">` triggers opening `#initiativeDetailModal`, showcasing background artwork, category badge, motto, description, primary website CTA, and related platform pills (Facebook, Discord, WhatsApp, Telegram, GitHub).
+  - Reduced desktop squircle gaps in `.projects-grid-container` (`grid-template-rows: repeat(4, 136px)`, `grid-auto-columns: 142px`, `gap: 10px`).
+- **Inertial Arrow Navigation:**
+  - Updated `#prevArrow` and `#nextArrow` to use `triggerArrowInertia(direction)` feeding into `startInertia()` (`friction = 0.95`) for smooth horizontal glide.
+- **Minimal Borderless About Page:**
+  - Removed gradient text fill from `#about .section-title`, removed borders/shadows/card backgrounds across `#about` sections and buttons, and added the `oU1TS Community` WhatsApp link.
+
+### **v4.2.0 (Multi-Project Live Database Telemetry, Tag-Driven Visibility & Domain Redirection Milestone)**
 - **Multi-Project Live Database Telemetry (`portal` & `events`)**:
   - Connected the Initiatives Performance Metrics engine directly to live child project database tables in the central Supabase database instance.
   - Telemetry for **Projects Hub** (`portal`) queries `public.portal_resources` and `public.stars` for live community contributions.

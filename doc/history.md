@@ -3,6 +3,12 @@
 
 # 30.11.26
 
+### **Documentation Synchronization (`documentation.md` v4.3.0)**
+- **Comprehensive Alignment with [`doc/history.md`](doc/history.md) & [`doc/prompts/`](doc/prompts/)**:
+  - Updated [`documentation.md`](documentation.md) to reflect the cross-project Supabase telemetry architecture (`public.profiles.project_tags`, `public.portal_resources`, `public.stars`, `public.event_submissions`, `public.event_roles`, `portal_telemetry_view`, `events_telemetry_view`).
+  - Documented the Netlify-to-GitHub-Pages domain redirection script in `index.html`.
+  - Added **v4.3.0** release notes covering the 22-initiative roster, `doc/image/` artwork mapping, `#initiativeDetailModal`, inertial arrow navigation (`triggerArrowInertia`), 18 WhatsApp group links, and the minimal borderless `#about` page.
+
 ### **Minimal Borderless About Page & WhatsApp Community Link**
 - **WhatsApp Community Link ([`index.html`](index.html#L165-L196), [`index.css`](index.css#L1225-L1227))**:
   - Added the `oU1TS Community` WhatsApp link (`https://chat.whatsapp.com/JuETi70a7DeIk3gq3YSTea`) to `.social-links` in `#about` with `.social-link-btn.whatsapp` styling.
