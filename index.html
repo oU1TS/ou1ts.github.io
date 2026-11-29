@@ -188,6 +188,11 @@
                             <i class="fa-brands fa-discord" style="font-size: 1.1rem; margin-right: 6px;"></i>
                             Discord
                         </a>
+                        <a href="https://chat.whatsapp.com/JuETi70a7DeIk3gq3YSTea" class="social-link-btn whatsapp"
+                            target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 1.1rem; margin-right: 6px;"></i>
+                            WhatsApp
+                        </a>
                     </div>
                 </div>
 
@@ -676,6 +681,46 @@
             </div>
         </div>
     </section>
+
+    <!-- Initiative Detail Modal (Small Glassmorphic Card Overlay) -->
+    <div class="initiative-detail-modal" id="initiativeDetailModal" style="display: none;" aria-hidden="true"
+        role="dialog" aria-labelledby="initiativeModalTitle">
+        <div class="initiative-modal-backdrop" id="initiativeModalBackdrop"></div>
+        <div class="initiative-modal-dialog">
+            <div class="initiative-modal-banner" id="initiativeModalBanner">
+                <div class="initiative-modal-banner-overlay"></div>
+                <button type="button" class="initiative-modal-close-btn" id="closeInitiativeModalBtn"
+                    aria-label="Close initiative details">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="initiative-modal-banner-content">
+                    <div class="initiative-modal-icon" id="initiativeModalIcon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <span class="initiative-modal-category" id="initiativeModalCategory">Initiative</span>
+                </div>
+            </div>
+
+            <div class="initiative-modal-body">
+                <h3 class="initiative-modal-title" id="initiativeModalTitle">Initiative Name</h3>
+                <p class="initiative-modal-motto" id="initiativeModalMotto"></p>
+                <p class="initiative-modal-desc" id="initiativeModalDesc"></p>
+
+                <div class="initiative-modal-links-section">
+                    <div class="initiative-modal-website-wrap" id="initiativeModalWebsiteWrap">
+                        <!-- Website link populated dynamically by JS -->
+                    </div>
+
+                    <div class="initiative-platforms-block">
+                        <span class="initiative-platforms-label">Related Platforms</span>
+                        <div class="initiative-modal-platforms" id="initiativeModalPlatforms">
+                            <!-- Facebook, Discord, WhatsApp links populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Quick Jump Initiatives Directory Modal (Full Viewport Overlay) -->
     <div class="metrics-jump-modal" id="metricsJumpModal" style="display: none;" aria-hidden="true" role="dialog"

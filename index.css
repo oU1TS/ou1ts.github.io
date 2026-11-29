@@ -723,14 +723,14 @@ body.light-mode .cta-btn:hover {
 
 .projects-grid-container {
     display: grid;
-    grid-template-rows: repeat(4, 150px);
+    grid-template-rows: repeat(4, 136px);
     grid-auto-flow: column;
-    grid-auto-columns: calc((100vw - 80px) / 4);
-    /* 4 columns in view responsive */
-    gap: 20px;
+    grid-auto-columns: 142px;
+    /* Compact desktop columns with reduced gaps */
+    gap: 10px;
     overflow-x: auto;
     scrollbar-width: none;
-    padding: 30px 40px;
+    padding: 24px 40px;
     width: 100%;
     cursor: grab;
     user-select: none;
@@ -743,7 +743,8 @@ body.light-mode .cta-btn:hover {
 
 @media (min-width: 1000px) {
     .projects-grid-container {
-        grid-auto-columns: calc((1000px - 80px) / 4);
+        grid-auto-columns: 142px;
+        gap: 10px;
     }
 }
 
@@ -865,6 +866,36 @@ body.light-mode .project-cell:hover {
     transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), background 0.3s ease;
     padding: 15px;
     text-align: center;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-squircle-link.has-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--squircle-bg);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2;
+    transition: opacity 0.3s ease, transform 0.35s ease;
+    z-index: 0;
+}
+
+.project-squircle-link.has-bg:hover::before {
+    opacity: 0.32;
+    transform: scale(1.06);
+}
+
+body.light-mode .project-squircle-link.has-bg::before {
+    opacity: 0.16;
+}
+
+body.light-mode .project-squircle-link.has-bg:hover::before {
+    opacity: 0.26;
 }
 
 .project-squircle-link:hover {
@@ -877,6 +908,8 @@ body.light-mode .project-cell:hover {
 }
 
 .project-squircle-link .cell-icon {
+    position: relative;
+    z-index: 1;
     font-size: 1.8rem;
     margin-bottom: 6px;
     background: var(--accent-gradient);
@@ -887,6 +920,8 @@ body.light-mode .project-cell:hover {
 }
 
 .project-squircle-link .cell-title {
+    position: relative;
+    z-index: 1;
     font-size: 0.85rem;
     font-weight: 600;
     line-height: 1.25;
@@ -1023,75 +1058,77 @@ body.light-mode .project-cell:hover {
     z-index: 2;
 }
 
-/* 4. About Section Styles */
+/* 4. About Section Styles (Minimal & Borderless) */
+#about .section-title {
+    background: none;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: var(--text-primary);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
 .rationale-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    padding: 40px;
-    max-width: 800px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    margin-bottom: 40px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 8px 0 28px;
+    max-width: 780px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    margin-bottom: 24px;
     text-align: left;
 }
 
 .rationale-paragraph {
     font-size: 1.05rem;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--text-secondary);
-    margin-bottom: 20px;
-    text-align: justify;
+    margin-bottom: 18px;
+    text-align: left;
 }
 
 .rationale-signature {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-style: italic;
-    font-weight: 600;
-    color: var(--accent-blue);
+    font-weight: 500;
+    color: var(--text-primary);
     text-align: right;
-    margin-top: 20px;
+    margin-top: 16px;
 }
 
 .rationale-join-btn {
     display: inline-flex;
     align-items: center;
-    margin-top: 24px;
-    padding: 14px 34px;
-    background: rgba(255, 255, 255, 0.08);
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: var(--card-bg);
     color: var(--text-primary);
     text-decoration: none;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.96rem;
     border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
-        box-shadow 0.3s ease,
-        background 0.3s ease,
-        border-color 0.3s ease;
-    letter-spacing: 0.03em;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.25s ease, background 0.25s ease;
+    letter-spacing: 0.02em;
 }
 
 body.light-mode .rationale-join-btn {
-    background: rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 0, 0, 0.14);
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    background: rgba(15, 23, 42, 0.07);
+    border: none;
+    box-shadow: none;
 }
 
 .rationale-join-btn:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.15);
-    border-color: var(--accent-blue);
-    box-shadow: 0 8px 30px var(--shadow-color), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    background: var(--card-hover-bg);
+    box-shadow: none;
 }
 
 body.light-mode .rationale-join-btn:hover {
-    background: rgba(0, 0, 0, 0.1);
-    box-shadow: 0 8px 30px var(--shadow-color);
+    background: rgba(15, 23, 42, 0.12);
+    box-shadow: none;
 }
 
 .rationale-join-btn:active {
@@ -1100,25 +1137,25 @@ body.light-mode .rationale-join-btn:hover {
 
 .about-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
     width: 100%;
-    max-width: 1000px;
-    margin-top: 10px;
+    max-width: 880px;
+    margin-top: 8px;
 }
 
 .about-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    padding: 30px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 12px 0;
     text-align: left;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    gap: 14px;
+    box-shadow: none;
 }
 
 .about-card-title {
@@ -1185,6 +1222,10 @@ body.light-mode .rationale-join-btn:hover {
     background: #5865F2;
 }
 
+.social-link-btn.whatsapp {
+    background: #25D366;
+}
+
 /* Dev support styling */
 .dev-info {
     margin-top: 10px;
@@ -1202,32 +1243,30 @@ body.light-mode .rationale-join-btn:hover {
     color: var(--accent-blue);
     text-decoration: none;
     font-weight: 600;
-    border-bottom: 1px dashed var(--accent-blue);
-    transition: color 0.3s ease, border-color 0.3s ease;
+    border-bottom: none;
+    transition: color 0.3s ease;
 }
 
 .developer-link:hover {
-    color: var(--accent-pink);
-    border-color: var(--accent-pink);
+    color: var(--text-primary);
 }
 
 .support-btn {
     display: inline-block;
-    padding: 12px 20px;
-    background: var(--card-hover-bg);
-    border: 1px solid var(--card-border);
+    padding: 11px 20px;
+    background: var(--card-bg);
+    border: none;
     color: var(--text-primary);
     text-decoration: none;
     font-weight: 600;
     border-radius: 10px;
     text-align: center;
-    transition: background 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+    transition: background 0.25s ease, transform 0.2s ease;
 }
 
 .support-btn:hover {
-    background: var(--accent-gradient);
-    color: white;
-    border-color: transparent;
+    background: var(--card-hover-bg);
+    color: var(--text-primary);
     transform: translateY(-2px);
 }
 
@@ -1237,52 +1276,46 @@ body.light-mode .rationale-join-btn:hover {
     align-items: center;
     justify-content: center;
     gap: 16px;
-    margin-top: 36px;
+    margin-top: 28px;
     flex-wrap: wrap;
 }
 
 .about-footer-link {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 10px 22px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    gap: 8px;
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
     border-radius: 50px;
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 600;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
-        border-color 0.3s ease,
-        background 0.3s ease,
-        color 0.3s ease,
-        box-shadow 0.3s ease;
+    box-shadow: none;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
 .about-footer-link:hover {
     color: var(--text-primary);
-    border-color: var(--accent-blue);
-    background: var(--card-hover-bg);
+    background: var(--card-bg);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px var(--shadow-color);
+    box-shadow: none;
 }
 
 .about-footer-link i {
     font-size: 1.05rem;
-    color: var(--accent-blue);
-    transition: transform 0.3s ease;
+    color: var(--text-secondary);
+    transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .about-footer-link:hover i {
-    transform: scale(1.15);
+    color: var(--text-primary);
+    transform: scale(1.1);
 }
 
 body.light-mode .about-footer-link {
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+    box-shadow: none;
 }
 
 /* Animations and Responsive Adjustments */
@@ -3622,5 +3655,329 @@ body.light-mode .metrics-modal-item {
         width: 32px;
         height: 32px;
         font-size: 0.9rem;
+    }
+}
+
+/* ==========================================
+   Initiative Detail Modal (Small Overlay)
+   ========================================== */
+.initiative-detail-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+.initiative-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 12, 24, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: modalBackdropFadeIn 0.25s ease forwards;
+}
+
+.initiative-modal-dialog {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    background: rgba(18, 24, 38, 0.96);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(0, 212, 255, 0.16);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    animation: modalPopUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    box-sizing: border-box;
+}
+
+body.light-mode .initiative-modal-dialog {
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.2), 0 0 30px rgba(0, 119, 204, 0.12);
+}
+
+.initiative-modal-banner {
+    position: relative;
+    height: 155px;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.24), rgba(147, 51, 234, 0.28));
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px 20px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.initiative-modal-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(10, 14, 26, 0.25) 0%,
+            rgba(18, 24, 38, 0.88) 100%);
+    z-index: 0;
+}
+
+.initiative-modal-banner.has-image .initiative-modal-banner-overlay {
+    background: linear-gradient(to bottom,
+            rgba(10, 14, 26, 0.2) 0%,
+            rgba(18, 24, 38, 0.92) 100%);
+}
+
+body.light-mode .initiative-modal-banner-overlay {
+    background: linear-gradient(to bottom,
+            rgba(248, 250, 252, 0.22) 0%,
+            rgba(255, 255, 255, 0.94) 100%);
+}
+
+body.light-mode .initiative-modal-banner.has-image .initiative-modal-banner-overlay {
+    background: linear-gradient(to bottom,
+            rgba(15, 23, 42, 0.25) 0%,
+            rgba(255, 255, 255, 0.94) 100%);
+}
+
+.initiative-modal-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(10, 15, 30, 0.55);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.initiative-modal-close-btn:hover {
+    transform: rotate(90deg);
+    background: rgba(239, 68, 68, 0.8);
+    border-color: rgba(239, 68, 68, 0.9);
+}
+
+.initiative-modal-banner-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.initiative-modal-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--accent-blue);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    flex-shrink: 0;
+}
+
+.initiative-modal-category {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    background: rgba(0, 212, 255, 0.14);
+    border: 1px solid rgba(0, 212, 255, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+body.light-mode .initiative-modal-category {
+    background: rgba(0, 119, 204, 0.12);
+    border-color: rgba(0, 119, 204, 0.28);
+}
+
+.initiative-modal-body {
+    padding: 18px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.initiative-modal-title {
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.25;
+}
+
+.initiative-modal-motto {
+    font-size: 0.86rem;
+    font-style: italic;
+    color: var(--accent-blue);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.initiative-modal-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.initiative-modal-links-section {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.initiative-website-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: var(--accent-gradient);
+    color: #ffffff;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 18px var(--shadow-color);
+    transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    box-sizing: border-box;
+}
+
+.initiative-website-btn:hover:not(.disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 24px var(--shadow-color);
+}
+
+.initiative-website-btn.disabled {
+    background: var(--card-bg);
+    color: var(--text-muted);
+    border: 1px solid var(--card-border);
+    box-shadow: none;
+    cursor: default;
+}
+
+.initiative-platforms-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.initiative-platforms-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.initiative-modal-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.initiative-platform-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.initiative-platform-pill:hover:not(.disabled) {
+    transform: translateY(-2px);
+    background: var(--card-hover-bg);
+}
+
+.initiative-platform-pill.facebook:hover:not(.disabled) {
+    border-color: #1877f2;
+    color: #60a5fa;
+}
+
+.initiative-platform-pill.discord:hover:not(.disabled) {
+    border-color: #5865f2;
+    color: #818cf8;
+}
+
+.initiative-platform-pill.whatsapp:hover:not(.disabled) {
+    border-color: #25d366;
+    color: #4ade80;
+}
+
+.initiative-platform-pill.telegram:hover:not(.disabled) {
+    border-color: #229ed9;
+    color: #38bdf8;
+}
+
+.initiative-platform-pill.github:hover:not(.disabled) {
+    border-color: var(--text-primary);
+}
+
+.initiative-platform-pill.disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+@media (max-width: 576px) {
+    .initiative-modal-dialog {
+        max-width: 100%;
+        border-radius: 18px;
+    }
+
+    .initiative-modal-banner {
+        height: 135px;
+    }
+
+    .initiative-modal-body {
+        padding: 16px 16px 18px;
+    }
+
+    .initiative-modal-title {
+        font-size: 1.2rem;
     }
 }

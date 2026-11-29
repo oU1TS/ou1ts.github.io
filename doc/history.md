@@ -1,5 +1,35 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
+# 30.11.26
+
+### **Minimal Borderless About Page & WhatsApp Community Link**
+- **WhatsApp Community Link ([`index.html`](index.html#L165-L196), [`index.css`](index.css#L1225-L1227))**:
+  - Added the `oU1TS Community` WhatsApp link (`https://chat.whatsapp.com/JuETi70a7DeIk3gq3YSTea`) to `.social-links` in `#about` with `.social-link-btn.whatsapp` styling.
+- **Minimal Borderless Design & Plain Header ([`index.css`](index.css#L1061-L1325))**:
+  - Removed gradient text styling from `#about .section-title`, rendering a clean solid `--text-primary` heading.
+  - Removed borders, heavy box shadows, and card backgrounds from `.rationale-card`, `.about-card`, `.rationale-join-btn`, `.support-btn`, and `.about-footer-link` for a minimal, borderless About layout.
+
+### **Inertial Arrow Scrolling, New Initiative Artwork & WhatsApp Community Links**
+- **Inertial Arrow Navigation (`initInfiniteScroller` in [`index.js`](index.js))**:
+  - Updated `#prevArrow` and `#nextArrow` click handlers to use `triggerArrowInertia(direction)` feeding into the existing `startInertia()` momentum decay loop (`friction = 0.95`, `impulse = 16`, `maxVelocity = 45`) instead of discrete `scrollBy` jumps, enabling smooth horizontal glide and stacked rapid clicks.
+- **New Initiative Images & WhatsApp Group Links (`primaryProjects` in [`index.js`](index.js))**:
+  - Mapped newly added images `doc/image/CS_debug.webp` (`CS_Debug`) and `doc/image/uits_course_mastery-logo.webp` (`Courses Mastery`).
+  - Added `Admin Help` (`admin-help`) to `primaryProjects` (bringing the roster to **22 initiatives**) and populated live `chat.whatsapp.com` group invite URLs across all 18 WhatsApp community groups (`Projects Hub`, `Courses Mastery`, `Question Bank`, `Dev lab`, `CS_Debug`, `English Speaking`, `Event Raids`, `Olympiad Prep Zone`, `Penguins Cafe`, `AI & ML Discussions`, `IoT & Robotics`, `UITS Researchers`, `Esports Alliance`, `Job Hunters`, `Blood Donation`, `Gym Bros`, `Project Planning`, and `Admin Help`).
+
+# 29.11.26
+
+### **Initiatives Expansion, Compact Desktop Grid & Initiative Detail Modal**
+- **Expanded Initiatives Roster (`primaryProjects` in [`index.js`](index.js))**:
+  - Updated `primaryProjects` from 13 to **21 initiatives** incorporating community wings and guilds (`CS_Debug`, `Olympiad Prep Zone`, `Penguins Cafe`, `AI & ML Discussions`, `IoT & Robotics`, `UITS Researchers`, `Esports Alliance`, `Project Planning`) alongside existing portals.
+  - Mapped background artwork from [`doc/image/`](doc/image/) (`UITS Qbank.webp`, `UITS_Event_Raiders.webp`, `Olympiad Prep Zone UITS.webp`, `Penguins_Cafe_UITS.webp`, `UITSesportsAlliance.webp`, `UITS_Job_Hunters.jpg`), ecosystem descriptions/mottos from [`temp/ou1ts_ecosystem__architecture__vision___initiatives.md`](temp/ou1ts_ecosystem__architecture__vision___initiatives.md), and `platforms` links (`facebook`, `discord`, `whatsapp`, `telegram`, `github`).
+- **Initiative Detail Modal (`#initiativeDetailModal` in [`index.html`](index.html), [`index.css`](index.css), [`index.js`](index.js))**:
+  - Replaced direct link redirects on `.project-squircle-link` buttons with `<button type="button">` triggers opening `#initiativeDetailModal`.
+  - Displays the initiative's background image from `doc/image/` (or accent gradient fallback), icon, category badge, motto, and description.
+  - Added the primary website action button (`.initiative-website-btn`) and a **Related Platforms** row (`.initiative-modal-platforms`) right below it for Facebook, Discord, WhatsApp, Telegram, and GitHub links, with `Escape` key, backdrop click, and `body.modal-open` scroll locking.
+- **Compact Desktop Floating Grid ([`index.css`](index.css))**:
+  - Reduced gaps between desktop floating squircle buttons in `.projects-grid-container` (`grid-template-rows: repeat(4, 136px)`, `grid-auto-columns: 142px`, `gap: 10px`, `padding: 24px 40px`) while preserving the 4-row horizontal infinite scroller layout.
+  - Added subtle `::before` background image previews on `.project-squircle-link.has-bg` cards.
+
 # 30.09.26
 
 ### **Database Integration: Live Supabase Child Project Telemetry & Dynamic `project_tags` Card Filtering**

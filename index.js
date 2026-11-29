@@ -1,20 +1,326 @@
 // Project Roster
 const primaryProjects = [
-    { name: "Projects Hub", tag: "portal", icon: "fa-solid fa-globe", url: "https://ou1ts.github.io/portal" },
-    { name: "Resource Archive", tag: "archive", icon: "fa-solid fa-boxes-packing", url: "https://b1tacad.netlify.app/" },
-    { name: "Courses Mastery", tag: "course", icon: "fa-regular fa-compass", url: "https://ou1ts.github.io/course/" },
-    { name: "Question Bank", tag: "qbank", icon: "fa-solid fa-file-circle-question", url: "https://ou1ts.github.io/qbank/" },
-    { name: "Academic Scheduler", tag: "scheduler", icon: "fa-solid fa-calendar-days", url: "https://b1tsched.netlify.app/" },
-    { name: "Dev lab", tag: "dev", icon: "fa-solid fa-code", url: "https://ou1ts.github.io/dev/" },
-    { name: "English Speaking", tag: "english", icon: "fa-regular fa-comments", url: "https://ou1ts.github.io/english/" },
-    { name: "Event Raids", tag: "events", icon: "fa-solid fa-location-dot", url: "https://ou1ts.github.io/events/" },
-    { name: "Job Hunters", tag: "job", icon: "fa-solid fa-briefcase", url: "https://ou1ts.github.io/job/" },
-    { name: "Blood Donation", tag: "blood", icon: "fa-solid fa-droplet", url: "https://bd-ou1ts.netlify.app/" },
-    { name: "Gym Bros", tag: "gym", icon: "fa-solid fa-dumbbell", url: "#" },
-    { name: "Bus Tracker", tag: "bus", icon: "fa-solid fa-van-shuttle", url: "#" },
-    { name: "Wiki", tag: "wiki", icon: "fa-solid fa-book", url: "wiki.html" }
-
-    // ,{ name: "", tag: "", icon: "", url: "" }
+    {
+        name: "Projects Hub",
+        tag: "portal",
+        icon: "fa-solid fa-globe",
+        url: "https://ou1ts.github.io/portal",
+        category: "Ecosystem Core",
+        motto: "Our Community, Our Ecosystem",
+        description: "Central gateway and open-source directory uniting student-made software, utilities, and academic portals across UITS.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/JuETi70a7DeIk3gq3YSTea",
+            telegram: "https://t.me/s/oUITS_ORnU",
+            github: "https://github.com/oU1TS"
+        }
+    },
+    {
+        name: "Resource Archive",
+        tag: "archive",
+        icon: "fa-solid fa-boxes-packing",
+        url: "https://b1tacad.netlify.app/",
+        category: "Academic Utility",
+        motto: "Open-Source Study Materials",
+        description: "Unofficial online resource archiver centralizing department- and semester-wise PDFs, lecture slides, lab works, and study notes under Apache 2.0.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "",
+            github: "https://github.com/oU1TS"
+        }
+    },
+    {
+        name: "Courses Mastery",
+        tag: "course",
+        icon: "fa-regular fa-compass",
+        url: "https://ou1ts.github.io/course/",
+        image: "doc/image/uits_course_mastery-logo.webp",
+        category: "Academic Guild",
+        motto: "Ask seniors. Reverse-engineer the exams. Focus on what matters.",
+        description: "Open-source academic optimization initiative analyzing past exam structures to isolate high-impact topics with senior-led mentorship, notes, and recordings.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/G3bqADtI2XJGIe9YdQrnb2"
+        }
+    },
+    {
+        name: "Question Bank",
+        tag: "qbank",
+        icon: "fa-solid fa-file-circle-question",
+        url: "https://ou1ts.github.io/qbank/",
+        image: "doc/image/UITS Qbank.webp",
+        category: "Examination Prep",
+        motto: "Previous-Year Exam Archive",
+        description: "Centralized database of previous-year midterm and final exam questions organized by department, semester, and exam type to help students master exam patterns.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/EnfqRkx6maeDomgLDiVt5w"
+        }
+    },
+    {
+        name: "Academic Scheduler",
+        tag: "scheduler",
+        icon: "fa-solid fa-calendar-days",
+        url: "https://b1tsched.netlify.app/",
+        category: "Smart Campus",
+        motto: "Plan & Track Your Semester",
+        description: "Web-based dashboard for planning conflict-free timetables, tracking academic tasks, class notices, and semester reminders.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: ""
+        }
+    },
+    {
+        name: "Dev lab",
+        tag: "dev",
+        icon: "fa-solid fa-code",
+        url: "https://ou1ts.github.io/dev/",
+        category: "Engineering & OSS",
+        motto: "Zero-Friction Setup & Real Builds",
+        description: "Developer collective eliminating technical setup friction with verified configurations, setup guides, shared dev tools, and collaborative open-source builds.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/LJxfCrJm1AFBViwE7x9sCC",
+            github: "https://github.com/oU1TS"
+        }
+    },
+    {
+        name: "CS_Debug",
+        tag: "cs-debug",
+        icon: "fa-solid fa-bug",
+        url: "#",
+        image: "doc/image/CS_debug.webp",
+        category: "Technical Guild",
+        motto: "Peer Troubleshooting & Coding Help",
+        description: "Primary general computer science troubleshooting, debugging, coding help, and peer technical support guild with 135+ active student members.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/CzoKR0AGL5eDvgElpiOHOr"
+        }
+    },
+    {
+        name: "English Speaking",
+        tag: "english",
+        icon: "fa-regular fa-comments",
+        url: "https://ou1ts.github.io/english/",
+        category: "Skill Development",
+        motto: "Fluency & Presentation Confidence",
+        description: "Dedicated peer practice space (100+ members) focused on improving spoken English, communication skills, and presentation confidence.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/EnfqRkx6maeDomgLDiVt5w"
+        }
+    },
+    {
+        name: "Event Raids",
+        tag: "events",
+        icon: "fa-solid fa-location-dot",
+        url: "https://ou1ts.github.io/events/",
+        image: "doc/image/UITS_Event_Raiders.webp",
+        category: "ECA Guild",
+        motto: "Assemble the Squad. Raid the Next Event.",
+        description: "Unofficial Extra-Curricular Activity guild (60+ members) tracking hackathons, competitions, and symposiums while organizing student squads to compete.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/GWtWidJqEkA8Ak8k8q7JkL"
+        }
+    },
+    {
+        name: "Olympiad Prep Zone",
+        tag: "olympiad",
+        icon: "fa-solid fa-trophy",
+        url: "#",
+        image: "doc/image/Olympiad Prep Zone UITS.webp",
+        category: "Event Raiders Wing",
+        motto: "Competitive Programming & Math",
+        description: "Peer preparation wing under Event Raiders for competitive programming, mathematics, and undergraduate olympiads.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/Ged8pFdsatVJKX1L1oDIQX"
+        }
+    },
+    {
+        name: "Penguins Cafe",
+        tag: "penguins",
+        icon: "fa-brands fa-linux",
+        url: "#",
+        image: "doc/image/Penguins_Cafe_UITS.webp",
+        category: "Event Raiders Wing",
+        motto: "FOSS, Linux & Digital Privacy",
+        description: "Newcomer-friendly space dedicated to Free and Open-Source Software (FOSS), Linux fundamentals, and digital privacy alongside the UITS Cyber Security Wing & TPC.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/LTSn8qSTNPiAqJlr0r48jp"
+        }
+    },
+    {
+        name: "AI & ML Discussions",
+        tag: "aiml",
+        icon: "fa-solid fa-brain",
+        url: "#",
+        category: "Event Raiders Wing",
+        motto: "Artificial Intelligence & Data Science",
+        description: "Special interest wing focused on artificial intelligence, machine learning models, neural architectures, and data science exploration.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/JcwDXvjGdh70lcMUX0Smv1"
+        }
+    },
+    {
+        name: "IoT & Robotics",
+        tag: "iot",
+        icon: "fa-solid fa-microchip",
+        url: "#",
+        category: "Event Raiders Wing",
+        motto: "Hardware Prototyping & Embedded Systems",
+        description: "Technical wing dedicated to hardware prototyping, microcontrollers, embedded systems, IoT deployments, and robotics projects.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/LZQaQs19YX60H09tbMyEyB"
+        }
+    },
+    {
+        name: "UITS Researchers",
+        tag: "researchers",
+        icon: "fa-solid fa-microscope",
+        url: "#",
+        category: "Academic Research",
+        motto: "Papers, Citations & Exploration",
+        description: "Collaborative research group (25+ members) connecting UITS students interested in academic research, paper writing, and technical exploration.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/DB3P0i4amBB4X0Ndmjr2oL"
+        }
+    },
+    {
+        name: "Esports Alliance",
+        tag: "esports",
+        icon: "fa-solid fa-gamepad",
+        url: "#",
+        image: "doc/image/UITSesportsAlliance.webp",
+        category: "Gaming & Tournaments",
+        motto: "Competitive Campus Esports",
+        description: "Student gaming and esports collective organizing inter-batch tournaments, scrims, and competitive university rosters.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/DGE1eIZdnJCFOJ15QL6F1Q"
+        }
+    },
+    {
+        name: "Job Hunters",
+        tag: "job",
+        icon: "fa-solid fa-briefcase",
+        url: "https://ou1ts.github.io/job/",
+        image: "doc/image/UITS_Job_Hunters.jpg",
+        category: "Career & Placement",
+        motto: "Seek. Strive. Succeed.",
+        description: "Proactive career launchpad emphasizing a problem-first mindset, daily GitHub accountability, curated tech roadmaps, mock interviews, and a vetted talent directory.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/HSiTMWTNUqHHB6zKWm3kI9"
+        }
+    },
+    {
+        name: "Blood Donation",
+        tag: "blood",
+        icon: "fa-solid fa-droplet",
+        url: "https://bd-ou1ts.netlify.app/",
+        category: "Community Welfare",
+        motto: "Verified Student Donor Network",
+        description: "Privacy-focused, verified student blood donor network tracking 120-day medical eligibility intervals and verified donation records to eliminate emergency delays.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/Im4pWAggTYJ5MLgTV5q8mB"
+        }
+    },
+    {
+        name: "Gym Bros",
+        tag: "gym",
+        icon: "fa-solid fa-dumbbell",
+        url: "#",
+        category: "Fitness & Wellness",
+        motto: "Physical Conditioning & Consistency",
+        description: "Student fitness and wellness community encouraging physical conditioning, workout splits, and healthy lifestyle habits alongside university life.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/FGGu6UNQZfVGeUk6C16voE"
+        }
+    },
+    {
+        name: "Bus Tracker",
+        tag: "bus",
+        icon: "fa-solid fa-van-shuttle",
+        url: "#",
+        category: "Campus Utility",
+        motto: "University Transport Telemetry",
+        description: "Student utility tool under the Project Hub ecosystem designed to help UITS students track university transport schedules and bus routes.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: ""
+        }
+    },
+    {
+        name: "Project Planning",
+        tag: "planning",
+        icon: "fa-solid fa-diagram-project",
+        url: "#",
+        category: "Collaboration",
+        motto: "Theory is just the trailer.",
+        description: "Cross-disciplinary project ideation and squad formation group turning classroom theory into real-world software and hardware builds.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/FeazKIfMHC99lNCTsfjR9b"
+        }
+    },
+    {
+        name: "Admin Help",
+        tag: "admin-help",
+        icon: "fa-solid fa-headset",
+        url: "#",
+        category: "Community Support",
+        motto: "Guidance, Onboarding & Moderation",
+        description: "Direct support channel connecting students with oU1TS maintainers and community admins for onboarding, feedback, and coordination.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/Hd63vSaPtCCJcozL258LOd"
+        }
+    },
+    {
+        name: "Wiki",
+        tag: "wiki",
+        icon: "fa-solid fa-book",
+        url: "wiki.html",
+        category: "Knowledge Base",
+        motto: "Guides & Onboarding Docs",
+        description: "Collaborative knowledge base hosting step-by-step tutorials, Git guides, campus FAQs, and onboarding documentation for UITS students.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "",
+            github: "https://github.com/oU1TS"
+        }
+    }
 ];
 
 // Create animated stars
@@ -92,14 +398,158 @@ function renderProjectsGrid() {
                 </div>
             `;
         } else {
+            const bgAttr = item.image
+                ? ` style="--squircle-bg: url('${item.image}')"`
+                : '';
+            const bgClass = item.image ? ' has-bg' : '';
             cell.innerHTML = `
-                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="project-squircle-link">
+                <button type="button" class="project-squircle-link${bgClass}" data-project-tag="${item.tag}" aria-label="View details for ${item.name}"${bgAttr}>
                     <span class="cell-icon"><i class="${item.icon}"></i></span>
                     <span class="cell-title">${item.name}</span>
-                </a>
+                </button>
             `;
         }
         grid.appendChild(cell);
+    });
+}
+
+// Initiative Detail Modal State & Helpers
+function openInitiativeModal(tag) {
+    const modal = document.getElementById('initiativeDetailModal');
+    if (!modal) return;
+
+    const project = primaryProjects.find(p => p.tag === tag);
+    if (!project) return;
+
+    const banner = document.getElementById('initiativeModalBanner');
+    const iconEl = document.getElementById('initiativeModalIcon');
+    const categoryEl = document.getElementById('initiativeModalCategory');
+    const titleEl = document.getElementById('initiativeModalTitle');
+    const mottoEl = document.getElementById('initiativeModalMotto');
+    const descEl = document.getElementById('initiativeModalDesc');
+    const websiteWrap = document.getElementById('initiativeModalWebsiteWrap');
+    const platformsList = document.getElementById('initiativeModalPlatforms');
+
+    // Banner background from doc/image or fallback gradient
+    if (banner) {
+        if (project.image) {
+            banner.style.backgroundImage = `url('${project.image}')`;
+            banner.classList.add('has-image');
+        } else {
+            banner.style.backgroundImage = '';
+            banner.classList.remove('has-image');
+        }
+    }
+
+    if (iconEl) iconEl.innerHTML = `<i class="${project.icon}"></i>`;
+    if (categoryEl) categoryEl.textContent = project.category || 'Initiative';
+    if (titleEl) titleEl.textContent = project.name;
+
+    if (mottoEl) {
+        if (project.motto) {
+            mottoEl.textContent = `"${project.motto}"`;
+            mottoEl.style.display = 'block';
+        } else {
+            mottoEl.style.display = 'none';
+        }
+    }
+
+    if (descEl) {
+        descEl.textContent = project.description || 'Part of the oU1TS student-led open-source ecosystem.';
+    }
+
+    // Website link (previously direct redirect)
+    if (websiteWrap) {
+        const hasValidUrl = project.url && project.url !== '#';
+        if (hasValidUrl) {
+            const isExternal = project.url.startsWith('http');
+            const targetAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+            websiteWrap.innerHTML = `
+                <a href="${project.url}" ${targetAttrs} class="initiative-website-btn">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Visit Website</span>
+                </a>
+            `;
+        } else {
+            websiteWrap.innerHTML = `
+                <span class="initiative-website-btn disabled" title="Dedicated web portal coming soon">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Website Coming Soon</span>
+                </span>
+            `;
+        }
+    }
+
+    // Related platforms (Facebook, Discord, WhatsApp, etc.) right below
+    if (platformsList) {
+        const platformConfig = [
+            { key: 'facebook', label: 'Facebook', icon: 'fa-brands fa-facebook-f', cls: 'facebook' },
+            { key: 'discord', label: 'Discord', icon: 'fa-brands fa-discord', cls: 'discord' },
+            { key: 'whatsapp', label: 'WhatsApp', icon: 'fa-brands fa-whatsapp', cls: 'whatsapp' },
+            { key: 'telegram', label: 'Telegram', icon: 'fa-brands fa-telegram', cls: 'telegram' },
+            { key: 'github', label: 'GitHub', icon: 'fa-brands fa-github', cls: 'github' }
+        ];
+
+        const platforms = project.platforms || {};
+        const itemsHtml = platformConfig
+            .filter(cfg => Object.prototype.hasOwnProperty.call(platforms, cfg.key))
+            .map(cfg => {
+                const link = platforms[cfg.key];
+                const isActive = link && link !== '#';
+                if (isActive) {
+                    return `
+                        <a href="${link}" target="_blank" rel="noopener noreferrer" class="initiative-platform-pill ${cfg.cls}">
+                            <i class="${cfg.icon}"></i>
+                            <span>${cfg.label}</span>
+                        </a>
+                    `;
+                }
+                return `
+                    <span class="initiative-platform-pill ${cfg.cls} disabled" title="${cfg.label} group link coming soon">
+                        <i class="${cfg.icon}"></i>
+                        <span>${cfg.label} (Soon)</span>
+                    </span>
+                `;
+            })
+            .join('');
+
+        platformsList.innerHTML = itemsHtml;
+    }
+
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+}
+
+function closeInitiativeModal() {
+    const modal = document.getElementById('initiativeDetailModal');
+    if (!modal) return;
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+}
+
+function initInitiativeDetailModal() {
+    const grid = document.getElementById('projectsGrid');
+    const modal = document.getElementById('initiativeDetailModal');
+    const backdrop = document.getElementById('initiativeModalBackdrop');
+    const closeBtn = document.getElementById('closeInitiativeModalBtn');
+
+    if (grid) {
+        grid.addEventListener('click', (e) => {
+            const btn = e.target.closest('button.project-squircle-link[data-project-tag]');
+            if (!btn) return;
+            openInitiativeModal(btn.getAttribute('data-project-tag'));
+        });
+    }
+
+    if (backdrop) backdrop.addEventListener('click', closeInitiativeModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeInitiativeModal);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+            closeInitiativeModal();
+        }
     });
 }
 
@@ -144,7 +594,7 @@ function initInfiniteScroller() {
 
     // Mouse drag-to-scroll mechanics
     grid.addEventListener('mousedown', (e) => {
-        if (e.target.closest('a')) return;
+        if (e.target.closest('a, button.project-squircle-link')) return;
         isDown = true;
         grid.classList.add('active-drag');
         startX = e.pageX - grid.offsetLeft;
@@ -192,22 +642,23 @@ function initInfiniteScroller() {
         lastTime = now;
     });
 
-    // Desktop Arrow Navigation Controls
+    // Desktop Arrow Navigation Controls (with inertial glide momentum)
     const prevBtn = document.getElementById('prevArrow');
     const nextBtn = document.getElementById('nextArrow');
+    function triggerArrowInertia(direction) {
+        // direction: +1 = scroll left (prev), -1 = scroll right (next)
+        const impulse = 16;
+        const maxVelocity = 45;
+        cancelAnimationFrame(animationFrameId);
+        if (velocity !== 0 && Math.sign(velocity) !== direction) {
+            velocity = 0;
+        }
+        velocity = Math.max(-maxVelocity, Math.min(maxVelocity, velocity + direction * impulse));
+        animationFrameId = requestAnimationFrame(startInertia);
+    }
     if (prevBtn && nextBtn) {
-        prevBtn.addEventListener('click', () => {
-            const colWidth = grid.scrollWidth / 3 / 4; // Width of a single column cell
-            cancelAnimationFrame(animationFrameId);
-            velocity = 0;
-            grid.scrollBy({ left: -colWidth, behavior: 'smooth' });
-        });
-        nextBtn.addEventListener('click', () => {
-            const colWidth = grid.scrollWidth / 3 / 4; // Width of a single column cell
-            cancelAnimationFrame(animationFrameId);
-            velocity = 0;
-            grid.scrollBy({ left: colWidth, behavior: 'smooth' });
-        });
+        prevBtn.addEventListener('click', () => triggerArrowInertia(1));
+        nextBtn.addEventListener('click', () => triggerArrowInertia(-1));
     }
 }
 
@@ -1347,6 +1798,7 @@ function initApp() {
     createStars();
     createFloatingElements();
     renderProjectsGrid();
+    initInitiativeDetailModal();
     initInfiniteScroller();
     initNavigation();
     initThemeSwitcher();

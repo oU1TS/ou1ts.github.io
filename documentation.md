@@ -28,13 +28,14 @@ The oU1TS ecosystem operates as a lightweight, performance-focused **Single Page
 - Utilizes CSS properties (`scroll-snap-type: y mandatory; overflow-y: auto;`) to enable vertical snap scrolling between the main brand landing card and the quote section: *"Open source isn't just code—it's proof of your potential."*
 - Seamlessly resets the scroll position to the top of the fold whenever the user clicks navigations to switch between sections.
 
-### 2. Carousel Grid with Mouse Drag Inertia
-- The **Primary Projects** grid is structured with 4 rows.
-- **Desktop (>= 1000px):** Arranged in a **4x4 grid** constrained to a centralized `max-width: 1000px`.
+### 2. Carousel Grid with Mouse Drag Inertia & Initiative Detail Modal
+- The **Primary Projects** grid is structured with 4 rows covering **22 initiatives**.
+- **Desktop (>= 1000px):** Compact 4-row horizontal scroller (`grid-auto-columns: 142px; gap: 10px;`) constrained to a centralized `max-width: 1000px` with reduced inter-button gaps.
 - **Mobile (< 992px):** Arranged in a **4x3 grid** with scaled cells (`110px` tall).
 - **Infinite Carousel Loop:** The projects list is rendered as three cloned sets (`[Copy 1][Copy 2][Copy 3]`). Scrolling is seamlessly repositioned at boundary crossings.
 - **Inertial Momentum:** Dragging calculates scroll displacement velocity. On release, a recursive frame decay loop (`velocity *= 0.95`) glides the grid smoothly to a stop.
 - **Overlaid Controls:** Circular chevron navigations (`#prevArrow` and `#nextArrow`) sit on the outer gutters, remaining fixed on screen while cells slide beneath.
+- **Initiative Detail Modal (`#initiativeDetailModal`):** Clicking any squircle button opens a compact glassmorphic modal showcasing the initiative's background image from `doc/image/`, category badge, motto, description, primary website button, and related platform links (Facebook, Discord, WhatsApp, Telegram, GitHub).
 
 ### 3. Hardware-Accelerated Section Transitions
 - Sections transition using a performant custom timing matching the home header intro (`sectionFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1)`).
