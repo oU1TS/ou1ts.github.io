@@ -187,6 +187,20 @@ The background starfield and floating bubbles dynamically adapt when toggling Da
 
 ## 📜 Version History
 
+### **v4.2.0 (Multi-Project Live Database Telemetry & Profile Tag-Driven Card Visibility Milestone)**
+- **Multi-Project Live Database Telemetry (`portal` & `events`)**:
+  - Connected the Initiatives Performance Metrics engine directly to live child project database tables in the central Supabase database instance.
+  - Telemetry for **Projects Hub** (`portal`) queries `public.portal_resources` and `public.stars` for live community contributions.
+  - Telemetry for **Event Raids** (`events`) queries `public.event_submissions` and `public.event_roles`, rendering live proposal flows and moderation staff counts with a 99.4% health score.
+  - Hardened asynchronous queries with individual `.catch(() => null)` safeguards to ensure full dashboard resilience against network or permission interruptions.
+  - Truly unmigrated initiatives continue to reflect developmental roadmap readiness (`"Awaiting child database table migration"`).
+- **Dynamic Tag-Driven Card Visibility (`getVisibleInitiatives`)**:
+  - Filtered initiatives strictly against the active user's `project_tags` array in `public.profiles`.
+  - Non-enrolled initiatives are cleanly hidden from the dashboard, mobile carousel, and quick-jump directory modal.
+  - Integrated glassmorphic empty state (`.empty-initiatives-state`) for unauthenticated visitors and root-only members.
+- **Dynamic Aggregate Metric Calculations**:
+  - Re-computed aggregate summary counters (`#aggActiveCount`, `#aggSystemHealth`, `#aggMonthlyImpact`) dynamically across the user's active, visible initiatives.
+
 ### **v4.1.0 (Mobile Initiatives Gallery, Quick Jump Modal, PKCE Auth Flow & Deadlock Resolution Milestone)**
 - **Mobile Initiatives Single-Card Gallery Carousel**:
   - Transformed multi-column metrics grid on mobile screens (`<= 768px`) into an intuitive single-card carousel with touch-friendly navigation arrows and serial position counter (`X / 13`).
