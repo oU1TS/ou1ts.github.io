@@ -44,7 +44,7 @@ The primary ecosystem website operates as a high-performance, dependency-light *
   - Smooth glassmorphism, squircle-clipped card cells, and hardware-accelerated section fade/slide transitions.
   - Normalized section header spacing across mobile and desktop breakpoints.
 - **Primary Projects Scroller & Initiative Detail Modal:**
-  - 4-row infinite carousel grid covering **22 student initiatives** with compact desktop spacing, subtle background previews from `doc/image/`, and custom touch/mouse drag & arrow-button inertia with physics momentum glide decay.
+  - 4-row infinite carousel grid covering **23 student initiatives** with compact desktop spacing, subtle background previews from `doc/image/`, and custom touch/mouse drag & arrow-button inertia with physics momentum glide decay.
   - Interactive **Initiative Detail Modal** (`#initiativeDetailModal`) displaying each initiative's background artwork, motto, description, primary website link, and related community platform links (Facebook, Discord, WhatsApp, Telegram, GitHub).
   - Embedded direct repository **Source Code** and rendered **Documentation** links in the About section footer.
 - **Automated CI/CD & Deployment:**

@@ -106,6 +106,21 @@ const primaryProjects = [
         }
     },
     {
+        name: "UITS Poets Society",
+        tag: "poets-society",
+        icon: "fa-solid fa-feather-pointed",
+        url: "#",
+        image: "doc/image/UITS_Poets_Society.webp",
+        category: "Creative Sanctuary",
+        motto: "Think and express independently.",
+        description: "Inspired by Dead Poets Society, a student-driven creative sanctuary revolting against static, backdated, and formulaic education. Serving as the parent wing to English Enthusiasts, it empowers UITS students to break free from rote academic conformity—sharing original poetry, prose, spoken word, and authentic voices while encouraging one another to think and express independently.",
+        platforms: {
+            facebook: "https://facebook.com/groups/1074592960836263/",
+            discord: "https://discord.gg/BdmArz6FHY",
+            whatsapp: "https://chat.whatsapp.com/FrF1mZ2yMbs4uMr9VUO9qq"
+        }
+    },
+    {
         name: "English Speaking",
         tag: "english",
         icon: "fa-regular fa-comments",

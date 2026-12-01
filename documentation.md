@@ -29,13 +29,13 @@ The oU1TS ecosystem operates as a lightweight, performance-focused **Single Page
 - Seamlessly resets the scroll position to the top of the fold whenever the user clicks navigations to switch between sections.
 
 ### 2. Carousel Grid with Mouse Drag Inertia & Initiative Detail Modal
-- The **Primary Projects** grid is structured with 4 rows covering **22 initiatives**.
+- The **Primary Projects** grid is structured with 4 rows covering **23 initiatives**.
 - **Desktop (>= 1000px):** Compact 4-row horizontal scroller (`grid-auto-columns: 142px; gap: 10px;`) constrained to a centralized `max-width: 1000px` with reduced inter-button gaps.
 - **Mobile (< 992px):** Arranged in a **4x3 grid** with scaled cells (`110px` tall).
 - **Infinite Carousel Loop:** The projects list is rendered as three cloned sets (`[Copy 1][Copy 2][Copy 3]`). Scrolling is seamlessly repositioned at boundary crossings.
 - **Inertial Momentum (Drag & Arrow Navigation):** Dragging calculates scroll displacement velocity; on release, `startInertia()` glides the grid to a stop (`friction = 0.95`). Clicking `#prevArrow` or `#nextArrow` invokes `triggerArrowInertia(direction)` (`impulse = 16`, `maxVelocity = 45`) to feed into the same smooth inertial glide loop.
 - **Overlaid Controls:** Circular chevron navigations (`#prevArrow` and `#nextArrow`) sit on the outer gutters, remaining fixed on screen while cells slide beneath.
-- **Initiative Detail Modal (`#initiativeDetailModal`):** Clicking any squircle button opens a compact glassmorphic modal showcasing the initiative's background image from `doc/image/`, category badge, motto, description, primary website button, and related platform links (Facebook, Discord, WhatsApp, Telegram, GitHub). All 18 active WhatsApp community groups are wired directly via `chat.whatsapp.com` invite links.
+- **Initiative Detail Modal (`#initiativeDetailModal`):** Clicking any squircle button opens a compact glassmorphic modal showcasing the initiative's background image from `doc/image/`, category badge, motto, description, primary website button, and related platform links (Facebook, Discord, WhatsApp, Telegram, GitHub). All 19 active WhatsApp community groups are wired directly via `chat.whatsapp.com` invite links.
 
 ### 3. Hardware-Accelerated Section Transitions
 - Sections transition using a performant custom timing matching the home header intro (`sectionFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1)`).
@@ -129,7 +129,7 @@ Accessible via the Profile Card window switcher button (`<` left chevron):
 ### 1. Tag-Driven Visibility & Cross-Project Registry
 - **Profile Tag Filtering (`getVisibleInitiatives`):** Dashboard cards, mobile carousel items, and the quick-jump directory modal strictly render only child initiatives listed in the logged-in user's `public.profiles.project_tags` array (excluding `'root'`). Unauthenticated visitors or root-only users see a glassmorphic empty state (`.empty-initiatives-state`).
 - **Dynamic Aggregate Counters:** `#aggActiveCount`, `#aggSystemHealth`, `#aggMonthlyImpact`, and `#aggOpenEco` dynamically calculate totals across the user's visible, enrolled initiatives.
-- **Ecosystem Roster:** Covers **22 initiatives** across core portals (`Projects Hub`, `Resource Archive`, `Courses Mastery`, `Question Bank`, `Academic Scheduler`, `Dev lab`, `English Speaking`, `Event Raids`, `Job Hunters`, `Blood Donation`, `Gym Bros`, `Bus Tracker`, `Wiki`) and community wings (`CS_Debug`, `Olympiad Prep Zone`, `Penguins Cafe`, `AI & ML Discussions`, `IoT & Robotics`, `UITS Researchers`, `Esports Alliance`, `Project Planning`, `Admin Help`).
+- **Ecosystem Roster:** Covers **23 initiatives** across core portals (`Projects Hub`, `Resource Archive`, `Courses Mastery`, `Question Bank`, `Academic Scheduler`, `Dev lab`, `English Speaking`, `Event Raids`, `Job Hunters`, `Blood Donation`, `Gym Bros`, `Bus Tracker`, `Wiki`) and community wings (`UITS Poets Society`, `CS_Debug`, `Olympiad Prep Zone`, `Penguins Cafe`, `AI & ML Discussions`, `IoT & Robotics`, `UITS Researchers`, `Esports Alliance`, `Project Planning`, `Admin Help`).
 
 ### 2. Live Child Table Telemetry & Database Views
 - **Central Supabase Architecture:** Queries live child project tables directly in the shared Supabase database rather than synthetic mock tables (see [`doc/db/project_metrics_schema.sql`](doc/db/project_metrics_schema.sql)):
@@ -178,6 +178,12 @@ The background starfield and floating bubbles dynamically adapt when toggling Da
 ---
 
 ## 📜 Version History
+
+### **v4.3.1 (UITS Poets Society Node & Ecosystem Structure)**
+- **23-Initiative Roster (`primaryProjects`):**
+  - Added `UITS Poets Society` (`poets-society`) as a creative sanctuary and parent wing to English Enthusiasts, bringing the ecosystem grid to **23 initiatives** and **19 WhatsApp community groups**, with background artwork mapped to `doc/image/UITS_Poets_Society.webp`.
+- **Current Ecosystem Structure (`#projects`):**
+  - Added `.ecosystem-structure-wrapper` and `.ecosystem-tree-card` below the initiatives scroller in `index.html` / `index.css` to display the full `oU1TS Ecosystem` parent-child hierarchy tree.
 
 ### **v4.3.0 (Initiatives Expansion, Detail Modal, Inertial Arrows & Minimal About Page)**
 - **22-Initiative Roster & Artwork Mapping (`primaryProjects`):**

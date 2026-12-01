@@ -934,6 +934,158 @@ body.light-mode .project-squircle-link.has-bg:hover::before {
     pointer-events: none;
 }
 
+/* Current Ecosystem Structure Tree */
+.ecosystem-structure-wrapper {
+    width: 100%;
+    max-width: 720px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+}
+
+.ecosystem-structure-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.ecosystem-structure-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.ecosystem-structure-title i {
+    color: #818cf8;
+    font-size: 1.15rem;
+}
+
+.ecosystem-tree-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 24px 28px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    text-align: left;
+}
+
+.ecosystem-tree-root {
+    margin-bottom: 8px;
+}
+
+.tree-root-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.16);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.98rem;
+}
+
+.tree-root-badge i {
+    color: #818cf8;
+}
+
+.ecosystem-tree,
+.ecosystem-tree ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 22px;
+    position: relative;
+}
+
+.ecosystem-tree > li,
+.ecosystem-tree ul > li {
+    position: relative;
+    padding: 6px 0 2px 18px;
+}
+
+/* Vertical guide line */
+.ecosystem-tree > li::before,
+.ecosystem-tree ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--card-border);
+}
+
+.ecosystem-tree > li:last-child::before,
+.ecosystem-tree ul > li:last-child::before {
+    height: 18px;
+}
+
+/* Horizontal branch connector */
+.ecosystem-tree > li::after,
+.ecosystem-tree ul > li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 14px;
+    height: 1px;
+    background: var(--card-border);
+}
+
+.tree-node {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tree-node:hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--text-primary);
+}
+
+.tree-node.tree-parent {
+    font-weight: 650;
+    color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+    .ecosystem-structure-wrapper {
+        margin-top: 28px;
+        padding: 0 16px;
+    }
+
+    .ecosystem-tree-card {
+        padding: 18px 16px;
+    }
+
+    .ecosystem-tree,
+    .ecosystem-tree ul {
+        padding-left: 16px;
+    }
+
+    .ecosystem-tree > li,
+    .ecosystem-tree ul > li {
+        padding-left: 14px;
+    }
+
+    .ecosystem-tree > li::after,
+    .ecosystem-tree ul > li::after {
+        width: 10px;
+    }
+
+    .tree-node {
+        font-size: 0.86rem;
+    }
+}
+
 /* Mobile & Tablet Scroller Styles (4 rows, 3 columns) */
 @media (max-width: 992px) {
     .spa-section {

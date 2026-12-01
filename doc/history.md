@@ -1,6 +1,22 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
 
+# 01.12.26
+
+### **Current Ecosystem Structure Tree (`#projects`)**
+- **Ecosystem Hierarchy Section ([`index.html`](index.html#L134-L185), [`index.css`](index.css#L937-L1060))**:
+  - Added the **Current Ecosystem Structure** section (`.ecosystem-structure-wrapper` / `.ecosystem-tree-card`) below the initiatives carousel grid inside `#projects`.
+  - Styled a responsive, theme-aware nested tree (`.ecosystem-tree`) mapping `oU1TS Ecosystem` and its parent/child wings (`CS_Debug`, `Course Mastery`, `Event Raiders`, `UITS Poets Society`, `Dev Lab`, `Project Hub`, `UITS_Researchers`, `Gym Bros`, `Job Hunters`).
+
+### **UITS Poets Society Initiative Node & Documentation Sync**
+- **New Initiative Node (`primaryProjects` in [`index.js`](index.js#L108-L122))**:
+  - Added `UITS Poets Society` (`tag: "poets-society"`, `icon: "fa-solid fa-feather-pointed"`, `category: "Creative Sanctuary"`) directly preceding `English Speaking`, bringing the ecosystem roster to **23 initiatives** and **19 WhatsApp community links**.
+  - Mapped [`doc/image/UITS_Poets_Society.webp`](doc/image/UITS_Poets_Society.webp) as the initiative's background artwork for both the squircle button and `#initiativeDetailModal` banner.
+  - Configured its description as the student-driven creative sanctuary and parent wing to English Enthusiasts, along with its WhatsApp group invite (`https://chat.whatsapp.com/FrF1mZ2yMbs4uMr9VUO9qq`), Facebook group, and Discord links.
+- **Documentation Synchronization ([`README.md`](README.md), [`documentation.md`](documentation.md))**:
+  - Updated initiative counts from 22 to **23** and active WhatsApp community group counts from 18 to **19**, and recorded **v4.3.1** in [`documentation.md`](documentation.md).
+
+
 # 30.11.26
 
 ### **Documentation Synchronization (`documentation.md` v4.3.0)**
