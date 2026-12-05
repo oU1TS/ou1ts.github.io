@@ -2353,26 +2353,23 @@ async function initAuthSystem() {
                         return;
                     }
 
-                    if (event === 'SIGNED_IN') {
+                    const syncAuthenticatedSession = (activeSession) => {
+                        const isAuthCallback = window.location.search.includes('code=') || window.location.hash.includes('access_token=');
                         if (window.location.search.includes('code=')) {
                             try {
                                 window.history.replaceState(null, document.title, window.location.pathname + '#profile');
                             } catch (e) {}
                         }
-                        setTimeout(() => syncAuthStatus('#profile', session), 0);
+                        const currentHash = window.location.hash;
+                        const shouldRedirectToProfile = isAuthCallback || currentHash === '#auth' || currentHash === '#profile';
+                        setTimeout(() => syncAuthStatus(shouldRedirectToProfile ? '#profile' : null, activeSession), 0);
+                    };
+
+                    if (event === 'SIGNED_IN') {
+                        syncAuthenticatedSession(session);
                     } else if (event === 'INITIAL_SESSION') {
                         if (session && session.user) {
-                            if (window.location.search.includes('code=')) {
-                                try {
-                                    window.history.replaceState(null, document.title, window.location.pathname + '#profile');
-                                } catch (e) {}
-                            }
-                            const currentHash = window.location.hash;
-                            if (!currentHash || currentHash === '#auth' || currentHash === '#profile') {
-                                setTimeout(() => syncAuthStatus('#profile', session), 0);
-                            } else {
-                                setTimeout(() => syncAuthStatus(null, session), 0);
-                            }
+                            syncAuthenticatedSession(session);
                         } else {
                             setTimeout(() => syncAuthStatus(null, null), 0);
                         }

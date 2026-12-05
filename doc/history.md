@@ -1,6 +1,15 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
 
+# 05.12.26
+
+### **Initial Page Load Routing Fix (`#home` vs `#profile`)**
+- **Auth State Redirect Guard (`initAuthSystem` in [`index.js`](index.js#L2356-L2376))**:
+  - Fixed a bug where authenticated users entering the root URL (`/` or `#home`) were automatically redirected to `#profile` on page load or session recovery.
+  - Added `syncAuthenticatedSession` inside `supabaseClient.auth.onAuthStateChange` for `SIGNED_IN` and `INITIAL_SESSION` events so that `syncAuthStatus('#profile', session)` is only triggered when returning from an OAuth/PKCE auth callback (`?code=` or `#access_token=`) or when the user is already on `#auth` or `#profile`.
+  - When loading `#home` (or `#projects`, `#about`, or an empty hash), `syncAuthStatus(null, session)` now hydrates the user's profile and updates the navbar `"Profile"` link in the background without navigating away from the landing page.
+
+
 # 01.12.26
 
 ### **Current Ecosystem Structure Tree (`#projects`)**
