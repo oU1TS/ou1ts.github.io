@@ -85,3 +85,111 @@ Target directory requires initialization alongside a conversation transcript con
 
 </details>
 
+### 🤖 Assistant Response
+
+I have fixed the issue where entering the website automatically loaded the `#profile` page for signed-in users.
+
+### Root Cause
+In `initAuthSystem` inside [index.js](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/index.js#L2356-L2376), the Supabase `onAuthStateChange` listener was redirecting to `#profile`:
+1. On `SIGNED_IN` (which Supabase v2 also fires during session recovery / token refresh), it unconditionally called `syncAuthStatus('#profile', session)`.
+2. On `INITIAL_SESSION`, it redirected to `#profile` whenever `!currentHash` (root URL `/` with no hash).
+
+### Changes Made
+- **[index.js](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/index.js#L2356-L2376)**: Added `syncAuthenticatedSession(activeSession)` for both `SIGNED_IN` and `INITIAL_SESSION` events so that `#profile` redirection only occurs when:
+  - Returning from an OAuth/PKCE callback (`?code=` in search or `access_token=` in hash), or
+  - Already on `#auth` or `#profile`.
+  - Otherwise, `syncAuthStatus(null, activeSession)` updates the navbar `"Profile"` link and hydrates profile data in the background while keeping you on `#home` (or whichever section you opened).
+- **[doc/history.md](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/history.md#L4-L10)**: Recorded the fix under `# 05.12.26`.
+- **[doc/prompts/11. Fix Initial Load Profile Redirect/](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/prompts/11.%20Fix%20Initial%20Load%20Profile%20Redirect/)**: Archived `transcript_full.jsonl` and `conversation.md`.
+
+### Verification
+- Ran `node --check index.js` (exited with code `0`, no syntax errors).
+
+---
+
+### Session Summary & Suggested Git Commit
+
+**Session Summary**: Investigated and resolved the initial-load `#profile` redirect bug in [index.js](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/index.js), updated [doc/history.md](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/history.md), and archived the session in [doc/prompts/11. Fix Initial Load Profile Redirect/](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/prompts/11.%20Fix%20Initial%20Load%20Profile%20Redirect/).
+
+```text
+fix(auth): prevent automatic redirect to #profile on initial site load
+
+- Guard SIGNED_IN and INITIAL_SESSION handlers in initAuthSystem() so they only redirect to #profile on OAuth/PKCE callbacks (?code= or #access_token=) or when currently on #auth / #profile.
+- Keep signed-in users on #home (or their requested hash) while syncing profile state and navbar links in the background.
+- Update doc/history.md and archive session 11 in doc/prompts/.
+```
+
+## Turn 2
+
+### 👤 User
+
+<USER_REQUEST>
+can you reduce the ram usage for this website
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-05T14:04:39+06:00.
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Uncompressed bitmap allocation for the large background image consumes over forty megabytes of VRAM. Dynamic grid rendering clones this heavy asset repeatedly, multiplying the memory footprint and threatening browser performance stability.
+
+Excessive cloning multiplies asset weight across numerous DOM nodes, multiplying the decoded texture footprint on startup. Constant parallax mouse tracking combined with dozens of animated DOM elements forces continuous layout recalculations and compositor layer thrashing.
+
+
+
+</details>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Initial layout routine instantiates the entire projects grid and textures on startup, spiking memory overhead unnecessarily. Deferring node creation and image decoding until section activation eliminates upfront resource strain.
+
+Targeting massive 2.62MB assets and 80 concurrent DOM elements for optimization. Initial plan to compress files via local scripts, but verifying actual dimensions first to prevent unnecessary binary alterations. Transitioning background starfield from heavy animated divs to a single canvas reduces continuous DOM reflow overhead.
+
+Revising the background starfield approach: replacing dozens of animated DOM nodes with three grouped elements using multi-shadow rendering drops node count by ninety-six percent while preserving theme transitions. Caching parallax query selectors outside the mousemove event loop eliminates redundant DOM traversal, pairing with a document visibility listener to halt background animations when inactive.
+
+
+
+</details>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Uncompressed RGBA bitmap footprint for `UITS_Job_Hunters.jpg` scales to 16.78 MB per decoded instance given the 2850x1472 dimensions. Display dimensions restrict rendering to a 130x130 pixel container, indicating a massive resolution mismatch driving excessive memory consumption.
+
+
+
+</details>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Initial approach assumed loading the projects grid immediately during initialization, but this forces unnecessary DOM node creation and background image decoding on the home view.
+
+Refactoring execution flow to lazy-load the grid and scroller components only upon reaching the target section, reducing initial resource overhead.
+
+
+
+</details>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Event delegation on the grid container correctly preserves functionality for lazy-rendered elements. Initial star generation relies on heavy DOM nodes, prompting a shift toward optimized multi-layer box-shadow rendering to reduce overhead.
+
+
+
+</details>
+

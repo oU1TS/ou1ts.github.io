@@ -3,6 +3,16 @@
 
 # 05.12.26
 
+### **RAM & Runtime Memory Optimization**
+- **Image Asset Downscaling ([`doc/image/UITS_Job_Hunters.jpg`](doc/image/UITS_Job_Hunters.jpg))**:
+  - Resized `UITS_Job_Hunters.jpg` from `2850x1472` (`2555 KB`) to `960x496` (`130 KB`), reducing disk size by ~95% and decoded RGBA bitmap memory by ~89%.
+- **Lazy-Rendered `#projects` Grid (`ensureProjectsInitialized` in [`index.js`](index.js))**:
+  - Deferred `renderProjectsGrid()` and `initInfiniteScroller()` until `#projects` is activated, avoiding upfront creation of 72 `.project-cell` DOM nodes and eager decoding of initiative background images on `#home` load.
+  - Batched grid cell insertion using `DocumentFragment`.
+- **Lightweight Starfield & Animation Controls (`createStars`, `initParallax`, `visibilitychange` in [`index.js`](index.js) & [`index.css`](index.css))**:
+  - Replaced 80 individual `.star` DOM `<div>` elements with 3 layered `box-shadow` star groups (66 stars across 3 DOM nodes and 3 animations).
+  - Cached `.floating-circle` elements in `initParallax()`, added `{ passive: true }` to the `mousemove` listener, and paused background star/circle animations via `body.animations-paused` when the browser tab is hidden.
+
 ### **Initial Page Load Routing Fix (`#home` vs `#profile`)**
 - **Auth State Redirect Guard (`initAuthSystem` in [`index.js`](index.js#L2356-L2376))**:
   - Fixed a bug where authenticated users entering the root URL (`/` or `#home`) were automatically redirected to `#profile` on page load or session recovery.

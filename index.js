@@ -338,19 +338,31 @@ const primaryProjects = [
     }
 ];
 
-// Create animated stars
+// Create animated stars (3 layered box-shadow groups instead of 80 individual DOM nodes)
 function createStars() {
     const starsContainer = document.querySelector('.stars');
     if (!starsContainer) return;
-    const starCount = 80;
+    starsContainer.innerHTML = '';
 
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement('div');
-        star.className = 'star';
-        star.style.left = Math.random() * 100 + '%';
-        star.style.top = Math.random() * 100 + '%';
-        star.style.animationDelay = Math.random() * 3 + 's';
-        starsContainer.appendChild(star);
+    const layers = 3;
+    const starsPerLayer = 22;
+
+    for (let l = 0; l < layers; l++) {
+        const layer = document.createElement('div');
+        layer.className = 'star';
+        layer.style.left = '0';
+        layer.style.top = '0';
+        layer.style.animationDelay = `${l}s`;
+
+        const shadows = [];
+        for (let i = 0; i < starsPerLayer; i++) {
+            const x = (Math.random() * 100).toFixed(2);
+            const y = (Math.random() * 100).toFixed(2);
+            shadows.push(`${x}vw ${y}vh 0 0 currentColor`);
+        }
+        layer.style.color = 'var(--star-color)';
+        layer.style.boxShadow = shadows.join(', ');
+        starsContainer.appendChild(layer);
     }
 }
 
@@ -399,8 +411,9 @@ function renderProjectsGrid() {
     // 2. Clone the column set twice for infinite scrolling: [Copy 1][Copy 2][Copy 3]
     const tripleItems = [...items, ...items, ...items];
 
-    // 3. Render HTML
+    // 3. Render HTML in a single DocumentFragment batch
     grid.innerHTML = '';
+    const fragment = document.createDocumentFragment();
     tripleItems.forEach(item => {
         const cell = document.createElement('div');
         cell.className = 'project-cell';
@@ -424,8 +437,17 @@ function renderProjectsGrid() {
                 </button>
             `;
         }
-        grid.appendChild(cell);
+        fragment.appendChild(cell);
     });
+    grid.appendChild(fragment);
+}
+
+let projectsGridInitialized = false;
+function ensureProjectsInitialized() {
+    if (projectsGridInitialized) return;
+    projectsGridInitialized = true;
+    renderProjectsGrid();
+    initInfiniteScroller();
 }
 
 // Initiative Detail Modal State & Helpers
@@ -736,8 +758,9 @@ function initNavigation() {
             }
         }
 
-        // Reset projects scroller left offset when shown
+        // Lazy-render and reset projects scroller left offset when shown
         if (targetId === '#projects') {
+            ensureProjectsInitialized();
             setTimeout(() => {
                 const grid = document.getElementById('projectsGrid');
                 if (grid) {
@@ -860,15 +883,17 @@ function initThemeSwitcher() {
 
 // Parallax movement for background elements on mouse hover
 function initParallax() {
+    const floatingElements = Array.from(document.querySelectorAll('.floating-circle'));
+    if (floatingElements.length === 0) return;
+
     let throttleTimer;
     window.addEventListener('mousemove', (e) => {
-        if (throttleTimer) return;
+        if (document.hidden || throttleTimer) return;
 
         throttleTimer = setTimeout(() => {
             const mouseX = e.clientX / window.innerWidth;
             const mouseY = e.clientY / window.innerHeight;
 
-            const floatingElements = document.querySelectorAll('.floating-circle');
             floatingElements.forEach((element, index) => {
                 const speed = (index + 1) * 0.015;
                 const x = (mouseX - 0.5) * speed * 80;
@@ -877,7 +902,7 @@ function initParallax() {
             });
             throttleTimer = null;
         }, 30);
-    });
+    }, { passive: true });
 }
 
 // ==========================================
@@ -1831,9 +1856,7 @@ function initProfileDashboardSwitcher() {
 function initApp() {
     createStars();
     createFloatingElements();
-    renderProjectsGrid();
     initInitiativeDetailModal();
-    initInfiniteScroller();
     initNavigation();
     initThemeSwitcher();
     initParallax();
@@ -1843,6 +1866,10 @@ function initApp() {
     initMetricsGalleryAndModal();
     initProfileDashboardSwitcher();
     initAuthSystem();
+
+    document.addEventListener('visibilitychange', () => {
+        document.body.classList.toggle('animations-paused', document.hidden);
+    });
 }
 
 if (document.readyState === 'loading') {

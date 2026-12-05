@@ -179,6 +179,11 @@ body {
     transition: background 0.5s ease;
 }
 
+body.animations-paused .star,
+body.animations-paused .floating-circle {
+    animation-play-state: paused;
+}
+
 @keyframes float {
 
     0%,
