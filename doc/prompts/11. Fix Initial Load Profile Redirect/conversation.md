@@ -193,3 +193,82 @@ Event delegation on the grid container correctly preserves functionality for laz
 
 </details>
 
+### 🤖 Assistant Response
+
+I have reduced the website's RAM and GPU/compositor memory footprint across image assets, DOM nodes, and background animations without changing the visual design:
+
+### Optimizations Applied
+1. **Downscaled Oversized Initiative Image ([doc/image/UITS_Job_Hunters.jpg](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/image/UITS_Job_Hunters.jpg))**
+   - Resized from `2850x1472` (`2555 KB`) to `960x496` (`130 KB`) — a ~95% file size reduction and ~89% reduction in decoded RGBA bitmap memory (~16.8 MB down to ~1.8 MB per decoded instance).
+2. **Lazy-Rendered `#projects` Grid & Batched DOM Insertion ([index.js](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/index.js))**
+   - Added `ensureProjectsInitialized()` so `renderProjectsGrid()` and `initInfiniteScroller()` only run when `#projects` is actually opened instead of eagerly creating 72 `.project-cell` DOM nodes (3x cloned carousel) and decoding all 9 initiative background images on initial `#home` load.
+   - Updated `renderProjectsGrid()` to batch cell insertion with a `DocumentFragment`.
+3. **Lightweight Starfield & Background Animation Controls ([index.js](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/index.js), [index.css](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/index.css))**
+   - Replaced 80 individual `.star` `<div>` elements (and 80 separate CSS animation timelines) in `createStars()` with 3 layered `box-shadow` star groups (66 stars across 3 DOM nodes and 3 animations).
+   - Cached `.floating-circle` elements in `initParallax()`, added `{ passive: true }` to `mousemove`, and paused `.star` and `.floating-circle` animations via `body.animations-paused` on `visibilitychange` when the tab is hidden.
+
+### Verification & Docs
+- Ran `node --check index.js` (exited with code `0`).
+- Updated [doc/history.md](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/history.md#L4-L16) and synced [doc/prompts/11. Fix Initial Load Profile Redirect/](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/prompts/11.%20Fix%20Initial%20Load%20Profile%20Redirect/).
+
+---
+
+### Session Summary & Suggested Git Commit
+
+**Session Summary**: Fixed the initial `#profile` redirect for signed-in users on root load, downscaled `UITS_Job_Hunters.jpg`, lazy-loaded the 3x `#projects` carousel grid, reduced starfield DOM nodes from 80 to 3, and added background animation pausing on hidden tabs. All changes are documented in [doc/history.md](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/history.md) and archived in [doc/prompts/11. Fix Initial Load Profile Redirect/](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/prompts/11.%20Fix%20Initial%20Load%20Profile%20Redirect/).
+
+```text
+perf: reduce website RAM usage and fix initial #profile redirect
+
+- Downscale doc/image/UITS_Job_Hunters.jpg from 2850x1472 (2555 KB) to 960x496 (130 KB).
+- Lazy-initialize the 3x #projects grid and scroller via ensureProjectsInitialized() with DocumentFragment batching.
+- Replace 80 animated .star DOM nodes with 3 box-shadow star layers, cache parallax nodes, and pause animations when tab is hidden.
+- Guard SIGNED_IN and INITIAL_SESSION auth handlers so signed-in users stay on #home on initial load unless returning from an auth callback or #auth/#profile.
+- Update doc/history.md and archive session 11 in doc/prompts/.
+```
+
+## Turn 3
+
+### 👤 User
+
+<USER_REQUEST>
+github deployment failed when I updated the ownership proof: <meta name="google-site-verification" content="q1pmukyBrBDpevH89mysnFG4EHz7bUGC1RVO7T5KeNk" /> and github actions gave:
+
+Error: Multiple artifacts named "github-pages" were unexpectedly found for this workflow run. Artifact count is 2.
+[deploy](https://github.com/oU1TS/ou1ts.github.io/actions/runs/47732928533/job/146346541282#step:7:17)Error: Multiple artifacts named "github-pages" were unexpectedly found for this workflow run. Artifact count is 2. at getArtifactMetadata (/home/runner/work/_actions/actions/deploy-pages/v4/src/internal/api-client.js:89:1) at processTicksAndRejections (node:internal/process/task_queues:104:5) at Deployment.create (/home/runner/work/_actions/actions/deploy-pages/v4/src/internal/deployment.js:66:1) at main (/home/runner/work/_actions/actions/deploy-pages/v4/src/index.js:30:1)
+[deploy](https://github.com/oU1TS/ou1ts.github.io/actions/runs/47732928533/job/146346541282#step:7:16)Fetching artifact metadata failed. Is githubstatus.com reporting issues with API requests, Pages, or Actions? Please re-run the deployment at a later time.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-07T08:05:06+06:00.
+
+The user's current state is as follows:
+Active Document: c:\Users\gsmur\OneDrive\Documents\GitHub\ou1ts.github.io\wiki.html (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 6
+Other open documents:
+- c:\Users\gsmur\OneDrive\Documents\GitHub\ou1ts.github.io\index.html (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Workflow failure stems from duplicate artifact generation during workflow re-runs. Multiple artifacts share identical naming conventions, causing deployment collisions. Adjusting the upload step to include a dynamic suffix should prevent conflicting names.
+
+Single-job execution model permits duplicate artifact uploads during workflow retries, violating the strict single-artifact constraint. Decoupling build and deployment into separate dependent jobs prevents redundant uploads on failure re-runs.
+
+
+
+</details>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Previous build steps were already committed externally, leaving only sync artifacts to process. Restructuring the workflow configuration into distinct build and deploy jobs aligns with standard publishing requirements, separating artifact generation from the final deployment phase.
+
+
+
+</details>
+

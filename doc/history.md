@@ -1,6 +1,14 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
 
+# 07.12.26
+
+### **GitHub Actions Pages Deployment Workflow Fix**
+- **Separate `build` & `deploy` Jobs ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml#L19-L54))**:
+  - Split the single `deploy` job into separate `build` (environment injection via `scripts/build-env.js`, `configure-pages@v5`, `upload-pages-artifact@v3`) and `deploy` (`needs: build`, `deploy-pages@v4`) jobs.
+  - Prevents `Error: Multiple artifacts named "github-pages" were unexpectedly found for this workflow run` when re-running a failed deployment job.
+
+
 # 05.12.26
 
 ### **RAM & Runtime Memory Optimization**
