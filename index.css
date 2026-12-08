@@ -967,6 +967,14 @@ body.light-mode .project-squircle-link.has-bg:hover::before {
     font-size: 1.15rem;
 }
 
+.ecosystem-structure-definition {
+    margin: 10px auto 0;
+    max-width: 620px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
 .ecosystem-tree-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -4136,5 +4144,262 @@ body.light-mode .initiative-modal-category {
 
     .initiative-modal-title {
         font-size: 1.2rem;
+    }
+}
+
+/* ==========================================================================
+   Guides Section (#guides)
+   ========================================================================== */
+.guides-section-content {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+}
+
+.guides-controls {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 26px 0 30px;
+}
+
+.guides-search-box {
+    flex: 1 1 260px;
+    max-width: 380px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guides-search-box:focus-within {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12);
+}
+
+.guides-search-box i {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.guides-search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 0.94rem;
+    font-family: inherit;
+}
+
+.guides-search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+.guides-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.guides-filter-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.guides-filter-pill:hover {
+    background: var(--card-hover-bg);
+    color: var(--text-primary);
+    border-color: var(--accent-blue);
+}
+
+.guides-filter-pill.active {
+    background: rgba(0, 212, 255, 0.14);
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+}
+
+.guides-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-align: left;
+}
+
+.guides-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.guides-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.guides-group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.guides-group-title i {
+    color: var(--accent-blue);
+}
+
+.guides-group-count {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+}
+
+.guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.guide-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 22px 24px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.guide-card:hover {
+    transform: translateY(-2px);
+    background: var(--card-hover-bg);
+    border-color: var(--accent-blue);
+}
+
+.guide-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.guide-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 212, 255, 0.12);
+    border: 1px solid rgba(0, 212, 255, 0.24);
+    color: var(--accent-blue);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.guide-card-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+}
+
+body.light-mode .guide-card-badge {
+    background: rgba(15, 23, 42, 0.05);
+}
+
+.guide-card-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.guide-card-summary {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.guide-card-points {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 0.87rem;
+    line-height: 1.5;
+}
+
+.guide-card-points li::marker {
+    color: var(--accent-blue);
+}
+
+.guides-empty-state {
+    text-align: center;
+    padding: 42px 20px;
+    border-radius: 18px;
+    background: var(--card-bg);
+    border: 1px dashed var(--card-border);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .guides-section-content {
+        padding: 24px 16px 64px;
+    }
+
+    .guides-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .guides-search-box {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .guides-grid {
+        grid-template-columns: 1fr;
     }
 }

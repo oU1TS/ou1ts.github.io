@@ -794,6 +794,10 @@ function initNavigation() {
                 }
             }, 60);
         }
+
+        if (targetId === '#guides') {
+            ensureGuidesInitialized();
+        }
     }
 
     // Expose switchTab globally for programmatic redirects
@@ -853,14 +857,14 @@ function initNavigation() {
     // Respond to hash and popstate changes (browser Back/Forward navigation)
     window.addEventListener('hashchange', () => {
         const hash = window.location.hash || '#home';
-        if (['#home', '#projects', '#repos', '#about', '#auth', '#profile'].includes(hash)) {
+        if (['#home', '#projects', '#guides', '#repos', '#about', '#auth', '#profile'].includes(hash)) {
             switchTab(hash);
         }
     });
 
     window.addEventListener('popstate', () => {
         const hash = window.location.hash || '#home';
-        if (['#home', '#projects', '#repos', '#about', '#auth', '#profile'].includes(hash)) {
+        if (['#home', '#projects', '#guides', '#repos', '#about', '#auth', '#profile'].includes(hash)) {
             switchTab(hash);
         }
     });
@@ -877,12 +881,139 @@ function initNavigation() {
         }
 
         const validHash = hash || '#home';
-        if (['#home', '#projects', '#repos', '#about', '#auth', '#profile'].includes(validHash)) {
+        if (['#home', '#projects', '#guides', '#repos', '#about', '#auth', '#profile'].includes(validHash)) {
             switchTab(validHash);
         }
     }
 
     handleInitialHash();
+}
+
+// ==========================================================================
+// Guides Page (#guides)
+// ==========================================================================
+const guidesCatalog = [
+    {
+        id: 'google-drivesync',
+        category: 'general',
+        categoryLabel: 'General Guides',
+        title: 'Google Drivesync',
+        badge: 'Sync & Storage',
+        icon: 'fa-brands fa-google-drive',
+        summary: 'Keep your UITS course folders, lab reports, and shared Drive archives automatically synced across your devices.',
+        points: [
+            'Install Google Drive for Desktop (or rclone for Linux/CLI workflows) and sign in with your account.',
+            'Mirror or stream semester folders so notes, slides, and question banks stay backed up offline.',
+            'Organize directories by semester and course code to match oU1TS Resource Archiver conventions.'
+        ]
+    },
+    {
+        id: 'senior-guides',
+        category: 'senior',
+        categoryLabel: 'Senior Guides',
+        title: 'Senior Guides',
+        badge: 'Academic & Mentorship',
+        icon: 'fa-solid fa-graduation-cap',
+        summary: 'Curated semester advice, exam reverse-engineering strategies, and course navigation insights passed down by UITS seniors.',
+        points: [
+            'Exam Pattern Analysis: Prioritize recurring high-weightage topics using Course Mastery Question Banks.',
+            'Course & Lab Readiness: Review prerequisite tools, faculty expectations, and project milestones early.',
+            'Community Mentorship: Connect with seniors in CS_Debug, Course Mastery, and UITS_Researchers for Q&A.'
+        ]
+    }
+];
+
+let guidesInitialized = false;
+let activeGuideCategory = 'all';
+
+function renderGuidesPage(searchQuery = '') {
+    const container = document.getElementById('guidesContainer');
+    if (!container) return;
+
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = guidesCatalog.filter(guide => {
+        const matchesCategory = activeGuideCategory === 'all' || guide.category === activeGuideCategory;
+        if (!matchesCategory) return false;
+        if (!query) return true;
+        return (
+            guide.title.toLowerCase().includes(query) ||
+            guide.summary.toLowerCase().includes(query) ||
+            guide.badge.toLowerCase().includes(query) ||
+            guide.categoryLabel.toLowerCase().includes(query) ||
+            guide.points.some(pt => pt.toLowerCase().includes(query))
+        );
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = '<div class="guides-empty-state">No guides match your current filter. Try clearing the search or switching categories.</div>';
+        return;
+    }
+
+    const groups = [
+        { key: 'general', label: 'General Guides', icon: 'fa-solid fa-compass' },
+        { key: 'senior', label: 'Senior Guides', icon: 'fa-solid fa-user-graduate' }
+    ];
+
+    const html = groups.map(group => {
+        const items = filtered.filter(item => item.category === group.key);
+        if (items.length === 0) return '';
+
+        const cardsHtml = items.map(item => `
+            <article class="guide-card">
+                <div class="guide-card-top">
+                    <span class="guide-card-icon"><i class="${escapeHtml(item.icon)}"></i></span>
+                    <span class="guide-card-badge">${escapeHtml(item.badge)}</span>
+                </div>
+                <h4 class="guide-card-title">${escapeHtml(item.title)}</h4>
+                <p class="guide-card-summary">${escapeHtml(item.summary)}</p>
+                <ul class="guide-card-points">
+                    ${item.points.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+                </ul>
+            </article>
+        `).join('');
+
+        return `
+            <div class="guides-group">
+                <div class="guides-group-header">
+                    <h3 class="guides-group-title"><i class="${escapeHtml(group.icon)}"></i> ${escapeHtml(group.label)}</h3>
+                    <span class="guides-group-count">${items.length} ${items.length === 1 ? 'guide' : 'guides'}</span>
+                </div>
+                <div class="guides-grid">
+                    ${cardsHtml}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    container.innerHTML = html;
+}
+
+function ensureGuidesInitialized() {
+    if (guidesInitialized) return;
+    guidesInitialized = true;
+
+    const searchInput = document.getElementById('guidesSearchInput');
+    const pillsContainer = document.getElementById('guidesFilterPills');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            renderGuidesPage(searchInput.value);
+        });
+    }
+
+    if (pillsContainer) {
+        pillsContainer.querySelectorAll('.guides-filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                activeGuideCategory = pill.dataset.category || 'all';
+                pillsContainer.querySelectorAll('.guides-filter-pill').forEach(btn => {
+                    btn.classList.toggle('active', btn === pill);
+                });
+                renderGuidesPage(searchInput ? searchInput.value : '');
+            });
+        });
+    }
+
+    renderGuidesPage();
 }
 
 // Light/Dark Theme Switcher

@@ -3,6 +3,21 @@
 
 # 08.12.26
 
+### **Guides Page (`#guides`)**
+- **New SPA Guides Section ([`index.html`](index.html#L42-L44), [`index.html`](index.html#L204-L224), [`index.css`](index.css#L4142-L4393), [`index.js`](index.js#L796-L1021))**:
+  - Added a `Guides` navigation link in both the desktop navbar (`.nav-links`) and mobile sidebar (`.sidebar-links`), and registered `#guides` in SPA hash routing (`switchTab`, `hashchange`, `popstate`, `handleInitialHash`).
+  - Built `<section id="guides" class="spa-section">` with live search (`#guidesSearchInput`), category filter pills (`All`, `General Guides`, `Senior Guides`), and lazy-initialized `renderGuidesPage()` rendering `guidesCatalog` (`Google Drivesync` under **General Guides** and `Senior Guides` under **Senior Guides**) using `escapeHtml()`.
+  - Styled responsive glassmorphism guide cards, category headers, and search/filter controls in [`index.css`](index.css#L4142-L4397) supporting both dark and `body.light-mode` themes (resetting `.guides-search-box` `flex: 0 0 auto` at `@media (max-width: 768px)` so column flex-basis doesn't stretch its height).
+
+### **Ecosystem Structure Tree Update**
+- **Ecosystem Definition ([`index.html`](index.html#L143), [`index.css`](index.css#L970-L976))**:
+  - Added the societal ecosystem definition paragraph (`.ecosystem-structure-definition`) directly below the **Current Ecosystem Structure** heading inside `.ecosystem-structure-header`.
+- **Updated `.ecosystem-tree` Hierarchy ([`index.html`](index.html#L147-L202))**:
+  - Reorganized the **Current Ecosystem Structure** tree under `#projects` to reflect the latest `oU1TS Ecosystem` hierarchy:
+    - Nested `Project Hub` under `CS_Debug`; `Web & UI/UX` and `Game Dev & Modding` under `Dev Lab`; `AI, ML Discussions` under `UITS_Researchers`; `Wiki` under `oU1TS Publications`; `IoT and Robotics Discussions` under `Event Raiders`; and `The Diplomat's Bench` under `UITS Poets Society`.
+    - Updated `Resource Archive` to `Resource Archiver` under `Course Mastery`, and `Gym Bros` to `Gym Enthusiasts`.
+    - Placed `Blood Donation`, `Bus Tracker`, `Resale Hub`, `UITS Esports Alliance`, `Job Hunters`, and `Gym Enthusiasts` as top-level ecosystem nodes.
+
 ### **RAM Usage Reduction & Cybersecurity Hardening**
 - **Image Bitmap RAM Optimization ([`doc/image/`](doc/image/), [`index.js`](index.js))**:
   - Downscaled 8 oversized initiative WebP assets (`1024x571` to `2848x1472`) to max `640px` dimension `.jpg` files (`640x331` to `640x640`), cutting decoded RGBA bitmap memory across the 9 initiative images from `107.63 MB` down to `11.00 MB` (~89.8% reduction) and disk payload from `~1208 KB` to `~457 KB`.
