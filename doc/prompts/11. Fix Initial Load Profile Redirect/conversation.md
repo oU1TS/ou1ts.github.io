@@ -272,3 +272,62 @@ Previous build steps were already committed externally, leaving only sync artifa
 
 </details>
 
+### 🤖 Assistant Response
+
+That error happens because `actions/upload-pages-artifact@v3` and `actions/deploy-pages@v4` were both inside the **same** `deploy` job in [.github/workflows/deploy.yml](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/.github/workflows/deploy.yml).
+
+### Why It Failed
+- When a job in that workflow run failed or was re-run (**Re-run failed jobs** / **Re-run all jobs**), `actions/upload-pages-artifact@v3` ran a second time in the **same workflow run** and uploaded a duplicate artifact named `github-pages`.
+- `actions/deploy-pages@v4` strictly requires a single `github-pages` artifact per workflow run, so seeing `Artifact count is 2` caused it to abort.
+- Note: Re-running the existing run (`47732928533`) will keep failing because both artifacts are already attached to that run.
+
+### Changes Made
+- **[.github/workflows/deploy.yml](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/.github/workflows/deploy.yml#L19-L54)**: Split the single `deploy` job into two separate jobs:
+  - `build`: checks out the repo, generates `env-config.js` via `scripts/build-env.js`, configures Pages, and uploads the `github-pages` artifact.
+  - `deploy` (`needs: build`): runs `actions/deploy-pages@v4`. If a deployment ever needs to be retried in the future, re-running `deploy` will not upload a duplicate artifact.
+- **[doc/history.md](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/history.md#L4-L9)**: Documented the workflow fix under `# 07.12.26`.
+- **[doc/prompts/11. Fix Initial Load Profile Redirect/](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/prompts/11.%20Fix%20Initial%20Load%20Profile%20Redirect/)**: Synced `transcript_full.jsonl` and `conversation.md`.
+
+### Next Step
+Commit and push these changes (or trigger **Run workflow** manually in the Actions tab) to start a **fresh** workflow run instead of re-running run `47732928533`.
+
+---
+
+### Session Summary & Suggested Git Commit
+
+**Session Summary**: Across this session ([doc/prompts/11. Fix Initial Load Profile Redirect/](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/doc/prompts/11.%20Fix%20Initial%20Load%20Profile%20Redirect/)), fixed the initial-load `#profile` redirect in [index.js](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/index.js), reduced RAM usage via image downscaling, lazy grid rendering, and lightweight starfield/animation controls, and split [.github/workflows/deploy.yml](file:///c:/Users/gsmur/OneDrive/Documents/GitHub/ou1ts.github.io/.github/workflows/deploy.yml) into separate `build` and `deploy` jobs to prevent duplicate `github-pages` artifacts on retries.
+
+```text
+ci(pages): split build and deploy jobs to prevent duplicate artifact errors
+
+- Separate .github/workflows/deploy.yml into `build` and `deploy` (`needs: build`) jobs so re-running a failed deployment does not upload a second `github-pages` artifact.
+- Update doc/history.md and archive session 11 in doc/prompts/.
+```
+
+## Turn 4
+
+### 👤 User
+
+<USER_REQUEST>
+I have set page redirect on @[c:\Users\gsmur\OneDrive\Documents\GitHub\ou1ts.github.io\index.html:L5-L16]  so only the github pages hosted site is viewable by the users. but it cause the netlify hosted page to get removed from google search indexing. do I remove the netlify hosted page from google search console altogether?:
+
+New reasons prevent pages from being indexed on site https://ou1ts.netlify.app/
+
+Search Console has identified that some pages on your site are not being indexed due to the following new reason:
+
+Page with redirect
+
+If this reason is not intentional, we recommend that you fix it in order to get affected pages indexed and appearing on Google.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-07T08:10:47+06:00.
+
+The user's current state is as follows:
+Active Document: c:\Users\gsmur\OneDrive\Documents\GitHub\ou1ts.github.io\index.html (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 5
+Other open documents:
+- c:\Users\gsmur\OneDrive\Documents\GitHub\ou1ts.github.io\doc\history.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\gsmur\OneDrive\Documents\GitHub\ou1ts.github.io\.github\workflows\deploy.yml (LANGUAGE_UNSPECIFIED)
+- c:\Users\gsmur\OneDrive\Documents\GitHub\ou1ts.github.io\wiki.html (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+

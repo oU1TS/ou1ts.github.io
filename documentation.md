@@ -9,12 +9,12 @@ Welcome to the technical documentation for the redesigned **oU1TS Student Suppor
 The oU1TS ecosystem operates as a lightweight, performance-focused **Single Page Application (SPA)** with zero heavy frontend framework dependencies:
 
 1. **Core:** Semantic HTML5, Vanilla JavaScript (ES6+ modular patterns).
-2. **Styling:** Custom Vanilla CSS utilizing CSS Custom Variables (`:root` & `body.light-mode`) for runtime design consistency, dynamic glassmorphism, and instant dark/light theme switching.
+2. **Styling:** Custom Vanilla CSS utilizing CSS Custom Variables (`:root` & `body.light-mode`) for runtime design consistency, gradient accents, dynamic glassmorphism, and instant dark/light theme switching.
 3. **Icons:** Vector-based icons rendered using **Font Awesome v6.4.0** CDN for unified branding.
-4. **Visual Effects:** Dynamic starfield twinkles and drifting gradient bubbles with theme-aware opacity, color mapping, and subtle parallax motion.
+4. **Visual Effects:** Lightweight starfield twinkles and drifting bubbles with `requestAnimationFrame`-synced parallax motion and downscaled (`<= 640px`) initiative artwork for low decoded RAM usage.
 5. **Centralized Authentication & Data Layer:**
    - **Direct Supabase SDK (`@supabase/supabase-js@2`):** Direct client-to-database communication for student registration, login, session persistence, password recovery, and profile updates.
-   - **Row Level Security (RLS):** All student data operations are enforced at the PostgreSQL database layer (`auth.uid() = id`), guaranteeing zero cross-user data leakage.
+   - **Row Level Security (RLS) & XSS Hardening:** All student data operations are enforced at the PostgreSQL database layer (`auth.uid() = id`), paired with client-side HTML escaping (`escapeHtml`), URL scheme sanitization (`sanitizeExternalUrl`), `noopener noreferrer` link isolation, and `JSON.stringify` CI env serialization.
    - **Initiatives Telemetry Engine:** Database-driven performance metrics for community initiatives (`public.project_metrics`) with seamless offline client-side fallback.
    - **Authentic Error Propagation:** Strict, transparent UI error reporting (no silent mock fallbacks) notifying users of invalid credentials, unconfirmed emails, or rate limits.
 6. **Automated CI/CD:** Cross-platform environment variable injection (`scripts/build-env.js`) for automated zero-downtime deployments via GitHub Actions and Netlify.

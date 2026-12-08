@@ -36,9 +36,9 @@ CREATE POLICY "Users can view own profile" ON public.profiles
 CREATE POLICY "Users can update own profile" ON public.profiles
   FOR UPDATE USING (auth.uid() = id);
 
--- Allow system triggers to insert during registration
-CREATE POLICY "Service role can insert profiles" ON public.profiles
-  FOR INSERT WITH CHECK (true);
+-- Allow authenticated users to insert only their own profile row (triggers run as SECURITY DEFINER)
+CREATE POLICY "Users can insert own profile" ON public.profiles
+  FOR INSERT WITH CHECK (auth.uid() = id);
 
 -- 4. Create Partial Unique Index for Student ID (fixes duplicate OAUTH_USER conflicts)
 CREATE UNIQUE INDEX IF NOT EXISTS profiles_student_id_unique

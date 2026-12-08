@@ -15,8 +15,8 @@ if (!supabaseUrl && !supabaseAnonKey && fs.existsSync('env-config.js') && !proce
 const content = `// oU1TS Project Environment Configuration
 // Automatically generated during build from deployment environment variables.
 window.__ENV = {
-  SUPABASE_URL: "${supabaseUrl}",
-  SUPABASE_ANON_KEY: "${supabaseAnonKey}"
+  SUPABASE_URL: ${JSON.stringify(supabaseUrl)},
+  SUPABASE_ANON_KEY: ${JSON.stringify(supabaseAnonKey)}
 };
 `;
 

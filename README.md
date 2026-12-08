@@ -39,8 +39,8 @@ The primary ecosystem website operates as a high-performance, dependency-light *
   - Multi-line option text wrapping (up to 2 lines) for long academic department names.
   - Accessible ARIA listbox markup, keyboard navigation (Enter, Space, Escape, Arrows), and high-contrast styling across themes.
 - **Design System & Theme Switching:**
-  - Default Deep Space Indigo dark theme and high-contrast Slate-Blue light theme.
-  - Transition-aware twinkling starfield and floating organic bubble backdrop animations.
+  - Default Deep Space Indigo dark theme and high-contrast Slate-Blue light theme with gradient accents (`--accent-gradient`).
+  - Transition-aware twinkling starfield and floating organic bubble backdrop animations (`requestAnimationFrame`-throttled parallax).
   - Smooth glassmorphism, squircle-clipped card cells, and hardware-accelerated section fade/slide transitions.
   - Normalized section header spacing across mobile and desktop breakpoints.
 - **Primary Projects Scroller & Initiative Detail Modal:**

@@ -1,3 +1,28 @@
+// Security helpers for safe DOM rendering & URL validation
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function sanitizeExternalUrl(rawUrl, defaultScheme = 'https://') {
+    const trimmed = String(rawUrl || '').trim();
+    if (!trimmed || trimmed === '#') return '';
+    const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) ? trimmed : `${defaultScheme}${trimmed}`;
+    try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+        }
+    } catch (_) {
+        return '';
+    }
+    return '';
+}
+
 // Project Roster
 const primaryProjects = [
     {
@@ -36,7 +61,7 @@ const primaryProjects = [
         tag: "course",
         icon: "fa-regular fa-compass",
         url: "https://ou1ts.github.io/course/",
-        image: "doc/image/uits_course_mastery-logo.webp",
+        image: "doc/image/uits_course_mastery-logo.jpg",
         category: "Academic Guild",
         motto: "Ask seniors. Reverse-engineer the exams. Focus on what matters.",
         description: "Open-source academic optimization initiative analyzing past exam structures to isolate high-impact topics with senior-led mentorship, notes, and recordings.",
@@ -51,7 +76,7 @@ const primaryProjects = [
         tag: "qbank",
         icon: "fa-solid fa-file-circle-question",
         url: "https://ou1ts.github.io/qbank/",
-        image: "doc/image/UITS Qbank.webp",
+        image: "doc/image/UITS Qbank.jpg",
         category: "Examination Prep",
         motto: "Previous-Year Exam Archive",
         description: "Centralized database of previous-year midterm and final exam questions organized by department, semester, and exam type to help students master exam patterns.",
@@ -95,7 +120,7 @@ const primaryProjects = [
         tag: "cs-debug",
         icon: "fa-solid fa-bug",
         url: "#",
-        image: "doc/image/CS_debug.webp",
+        image: "doc/image/CS_debug.jpg",
         category: "Technical Guild",
         motto: "Peer Troubleshooting & Coding Help",
         description: "Primary general computer science troubleshooting, debugging, coding help, and peer technical support guild with 135+ active student members.",
@@ -110,7 +135,7 @@ const primaryProjects = [
         tag: "poets-society",
         icon: "fa-solid fa-feather-pointed",
         url: "#",
-        image: "doc/image/UITS_Poets_Society.webp",
+        image: "doc/image/UITS_Poets_Society.jpg",
         category: "Creative Sanctuary",
         motto: "Think and express independently.",
         description: "Inspired by Dead Poets Society, a student-driven creative sanctuary revolting against static, backdated, and formulaic education. Serving as the parent wing to English Enthusiasts, it empowers UITS students to break free from rote academic conformity—sharing original poetry, prose, spoken word, and authentic voices while encouraging one another to think and express independently.",
@@ -139,7 +164,7 @@ const primaryProjects = [
         tag: "events",
         icon: "fa-solid fa-location-dot",
         url: "https://ou1ts.github.io/events/",
-        image: "doc/image/UITS_Event_Raiders.webp",
+        image: "doc/image/UITS_Event_Raiders.jpg",
         category: "ECA Guild",
         motto: "Assemble the Squad. Raid the Next Event.",
         description: "Unofficial Extra-Curricular Activity guild (60+ members) tracking hackathons, competitions, and symposiums while organizing student squads to compete.",
@@ -154,7 +179,7 @@ const primaryProjects = [
         tag: "olympiad",
         icon: "fa-solid fa-trophy",
         url: "#",
-        image: "doc/image/Olympiad Prep Zone UITS.webp",
+        image: "doc/image/Olympiad Prep Zone UITS.jpg",
         category: "Event Raiders Wing",
         motto: "Competitive Programming & Math",
         description: "Peer preparation wing under Event Raiders for competitive programming, mathematics, and undergraduate olympiads.",
@@ -169,7 +194,7 @@ const primaryProjects = [
         tag: "penguins",
         icon: "fa-brands fa-linux",
         url: "#",
-        image: "doc/image/Penguins_Cafe_UITS.webp",
+        image: "doc/image/Penguins_Cafe_UITS.jpg",
         category: "Event Raiders Wing",
         motto: "FOSS, Linux & Digital Privacy",
         description: "Newcomer-friendly space dedicated to Free and Open-Source Software (FOSS), Linux fundamentals, and digital privacy alongside the UITS Cyber Security Wing & TPC.",
@@ -226,7 +251,7 @@ const primaryProjects = [
         tag: "esports",
         icon: "fa-solid fa-gamepad",
         url: "#",
-        image: "doc/image/UITSesportsAlliance.webp",
+        image: "doc/image/UITSesportsAlliance.jpg",
         category: "Gaming & Tournaments",
         motto: "Competitive Campus Esports",
         description: "Student gaming and esports collective organizing inter-batch tournaments, scrims, and competitive university rosters.",
@@ -886,13 +911,20 @@ function initParallax() {
     const floatingElements = Array.from(document.querySelectorAll('.floating-circle'));
     if (floatingElements.length === 0) return;
 
-    let throttleTimer;
-    window.addEventListener('mousemove', (e) => {
-        if (document.hidden || throttleTimer) return;
+    let rafId = null;
+    let lastX = 0;
+    let lastY = 0;
+    const homeSection = document.getElementById('home');
 
-        throttleTimer = setTimeout(() => {
-            const mouseX = e.clientX / window.innerWidth;
-            const mouseY = e.clientY / window.innerHeight;
+    window.addEventListener('mousemove', (e) => {
+        if (document.hidden || (homeSection && !homeSection.classList.contains('active'))) return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (rafId !== null) return;
+
+        rafId = requestAnimationFrame(() => {
+            const mouseX = lastX / window.innerWidth;
+            const mouseY = lastY / window.innerHeight;
 
             floatingElements.forEach((element, index) => {
                 const speed = (index + 1) * 0.015;
@@ -900,8 +932,8 @@ function initParallax() {
                 const y = (mouseY - 0.5) * speed * 80;
                 element.style.transform = `translate(${x}px, ${y}px)`;
             });
-            throttleTimer = null;
-        }, 30);
+            rafId = null;
+        });
     }, { passive: true });
 }
 
@@ -1513,22 +1545,25 @@ function renderMetricsModalList(query = '') {
         item.setAttribute('role', 'button');
         item.setAttribute('tabindex', '0');
 
+        const safeStatusType = ['online', 'beta', 'dev'].includes(metrics.statusType) ? metrics.statusType : 'online';
+        const safeHealth = Number.isFinite(Number(metrics.healthScore)) ? Math.min(100, Math.max(0, Number(metrics.healthScore))) : 98.0;
+
         item.innerHTML = `
             <div class="m-item-left">
                 <div class="m-item-icon">
-                    <i class="${proj.icon}"></i>
+                    <i class="${escapeHtml(proj.icon)}"></i>
                 </div>
                 <div class="m-item-info">
-                    <div class="m-item-name">${proj.name}</div>
-                    <div class="m-item-cat">${metrics.category}</div>
+                    <div class="m-item-name">${escapeHtml(proj.name)}</div>
+                    <div class="m-item-cat">${escapeHtml(metrics.category)}</div>
                 </div>
             </div>
             <div class="m-item-right">
-                <span class="pm-status-badge ${metrics.statusType}">
+                <span class="pm-status-badge ${safeStatusType}">
                     <span class="pm-dot"></span>
-                    ${metrics.status}
+                    ${escapeHtml(metrics.status)}
                 </span>
-                <span class="m-item-health">${metrics.healthScore}%</span>
+                <span class="m-item-health">${safeHealth}%</span>
             </div>
         `;
 
@@ -1547,7 +1582,7 @@ function renderMetricsModalList(query = '') {
     });
 
     if (matchCount === 0) {
-        listEl.innerHTML = `<div class="metrics-modal-empty"><i class="fa-solid fa-magnifying-glass" style="margin-right: 6px;"></i> ${visibleProjects.length === 0 ? 'No child initiatives currently enrolled in your profile tags.' : `No initiatives found matching "${query}"`}</div>`;
+        listEl.innerHTML = `<div class="metrics-modal-empty"><i class="fa-solid fa-magnifying-glass" style="margin-right: 6px;"></i> ${visibleProjects.length === 0 ? 'No child initiatives currently enrolled in your profile tags.' : `No initiatives found matching "${escapeHtml(query)}"`}</div>`;
     }
 }
 
@@ -1719,19 +1754,20 @@ function renderProjectMetricsDashboard() {
         card.className = 'project-metric-card';
         card.dataset.index = index;
 
-        const kpisHtml = metrics.kpis.map(kpi => `
+        const kpisHtml = (Array.isArray(metrics.kpis) ? metrics.kpis : []).map(kpi => `
             <div class="pm-kpi-item">
-                <span class="pm-kpi-label">${kpi.label}</span>
+                <span class="pm-kpi-label">${escapeHtml(kpi.label)}</span>
                 <div class="pm-kpi-val-row">
-                    <span class="pm-kpi-val">${kpi.value}</span>
-                    <span class="pm-kpi-trend">${kpi.trend}</span>
+                    <span class="pm-kpi-val">${escapeHtml(kpi.value)}</span>
+                    <span class="pm-kpi-trend">${escapeHtml(kpi.trend)}</span>
                 </div>
             </div>
         `).join('');
 
-        const isLinkActive = proj.url && proj.url !== '#';
+        const safeUrl = sanitizeExternalUrl(proj.url);
+        const isLinkActive = Boolean(safeUrl);
         const buttonHtml = isLinkActive
-            ? `<a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="pm-launch-btn">
+            ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="pm-launch-btn">
                    <span>Launch Initiative</span>
                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
                </a>`
@@ -1740,32 +1776,35 @@ function renderProjectMetricsDashboard() {
                    <i class="fa-solid fa-hourglass-half"></i>
                </button>`;
 
+        const safeStatusType = ['online', 'beta', 'dev'].includes(metrics.statusType) ? metrics.statusType : 'online';
+        const safeHealth = Number.isFinite(Number(metrics.healthScore)) ? Math.min(100, Math.max(0, Number(metrics.healthScore))) : 98.0;
+
         card.innerHTML = `
             <div class="pm-card-header">
                 <div class="pm-header-left">
                     <div class="pm-icon-wrap">
-                        <i class="${proj.icon}"></i>
+                        <i class="${escapeHtml(proj.icon)}"></i>
                     </div>
                     <div>
-                        <h3 class="pm-name">${proj.name}</h3>
-                        <span class="pm-category">${metrics.category}</span>
+                        <h3 class="pm-name">${escapeHtml(proj.name)}</h3>
+                        <span class="pm-category">${escapeHtml(metrics.category)}</span>
                     </div>
                 </div>
-                <span class="pm-status-badge ${metrics.statusType}">
+                <span class="pm-status-badge ${safeStatusType}">
                     <span class="pm-dot"></span>
-                    ${metrics.status}
+                    ${escapeHtml(metrics.status)}
                 </span>
             </div>
 
-            <p class="pm-summary">${metrics.summary}</p>
+            <p class="pm-summary">${escapeHtml(metrics.summary)}</p>
 
             <div class="pm-health-container">
                 <div class="pm-health-meta">
                     <span class="pm-health-label">System Health & Reliability</span>
-                    <span class="pm-health-score">${metrics.healthScore}%</span>
+                    <span class="pm-health-score">${safeHealth}%</span>
                 </div>
                 <div class="pm-progress-track">
-                    <div class="pm-progress-fill" style="width: ${metrics.healthScore}%;"></div>
+                    <div class="pm-progress-fill" style="width: ${safeHealth}%;"></div>
                 </div>
             </div>
 
@@ -2188,17 +2227,20 @@ function updateSocialLink(id, value, isHandle = false) {
                 alert(`Discord Handle: ${value}`);
             };
         } else {
-            let url = value.trim();
-            if (!/^https?:\/\//i.test(url)) {
-                if (id === 'linkTelegram') {
-                    const username = url.replace(/^@/, '');
-                    url = `https://t.me/${username}`;
-                } else {
-                    url = `https://${url}`;
-                }
+            let raw = value.trim();
+            if (!/^https?:\/\//i.test(raw) && id === 'linkTelegram') {
+                const username = raw.replace(/^@/, '');
+                raw = `https://t.me/${username}`;
             }
-            linkEl.setAttribute('href', url);
-            linkEl.onclick = null;
+            const safeUrl = sanitizeExternalUrl(raw);
+            if (safeUrl) {
+                linkEl.setAttribute('href', safeUrl);
+                linkEl.onclick = null;
+            } else {
+                linkEl.classList.add('disabled');
+                linkEl.setAttribute('href', '#');
+                linkEl.onclick = (e) => e.preventDefault();
+            }
         }
     } else {
         linkEl.classList.add('disabled');

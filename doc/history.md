@@ -1,6 +1,21 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
 
+# 08.12.26
+
+### **RAM Usage Reduction & Cybersecurity Hardening**
+- **Image Bitmap RAM Optimization ([`doc/image/`](doc/image/), [`index.js`](index.js))**:
+  - Downscaled 8 oversized initiative WebP assets (`1024x571` to `2848x1472`) to max `640px` dimension `.jpg` files (`640x331` to `640x640`), cutting decoded RGBA bitmap memory across the 9 initiative images from `107.63 MB` down to `11.00 MB` (~89.8% reduction) and disk payload from `~1208 KB` to `~457 KB`.
+  - Removed the 8 replaced multi-megapixel `.webp` duplicates from [`doc/image/`](doc/image/) and updated `primaryProjects` image references in [`index.js`](index.js).
+- **Parallax Animation Optimization (`initParallax` in [`index.js`](index.js))**:
+  - Replaced `setTimeout(..., 30)` timer allocations on `mousemove` with `requestAnimationFrame` and skipped parallax work when `#home` is not active.
+- **Cybersecurity Audit & Hardening ([`index.js`](index.js), [`index.html`](index.html), [`wiki.html`](wiki.html), [`scripts/build-env.js`](scripts/build-env.js), [`doc/db/user_profile_schema.sql`](doc/db/user_profile_schema.sql))**:
+  - **DOM XSS Prevention**: Added `escapeHtml()` and `sanitizeExternalUrl()` in [`index.js`](index.js); sanitized `query` in `renderMetricsModalList()`, all rendered metrics/KPI/initiative fields in `renderMetricsModalList()` and `renderProjectMetricsDashboard()`, and social profile URLs in `updateSocialLink()`.
+  - **Build-Time Env Injection**: Updated [`scripts/build-env.js`](scripts/build-env.js) to serialize `SUPABASE_URL` and `SUPABASE_ANON_KEY` with `JSON.stringify()` instead of raw template string interpolation.
+  - **Reverse Tabnabbing & Transport Security**: Added `rel="noopener noreferrer"` to all `target="_blank"` links in [`wiki.html`](wiki.html), upgraded `http://TerraNovaAI.netlify.app` to `https://`, and added `<meta name="referrer" content="strict-origin-when-cross-origin">` to [`index.html`](index.html) and [`wiki.html`](wiki.html).
+  - **Database RLS Tightening**: Updated `public.profiles` `INSERT` policy in [`doc/db/user_profile_schema.sql`](doc/db/user_profile_schema.sql) from `WITH CHECK (true)` to `WITH CHECK (auth.uid() = id)`.
+
+
 # 07.12.26
 
 ### **GitHub Actions Pages Deployment Workflow Fix**
