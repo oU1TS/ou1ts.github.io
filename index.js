@@ -134,7 +134,7 @@ const primaryProjects = [
         name: "UITS Poets Society",
         tag: "poets-society",
         icon: "fa-solid fa-feather-pointed",
-        url: "#",
+        url: "https://ou1ts.github.io/poet/",
         image: "doc/image/UITS_Poets_Society.jpg",
         category: "Creative Sanctuary",
         motto: "Think and express independently.",
@@ -2558,7 +2558,7 @@ async function initAuthSystem() {
                         if (window.location.search.includes('code=')) {
                             try {
                                 window.history.replaceState(null, document.title, window.location.pathname + '#profile');
-                            } catch (e) {}
+                            } catch (e) { }
                         }
                         const currentHash = window.location.hash;
                         const shouldRedirectToProfile = isAuthCallback || currentHash === '#auth' || currentHash === '#profile';
