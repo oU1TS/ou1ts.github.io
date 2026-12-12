@@ -473,14 +473,147 @@ function ensureProjectsInitialized() {
     projectsGridInitialized = true;
     renderProjectsGrid();
     initInfiniteScroller();
+    initEcosystemTree();
+}
+
+// Ecosystem Tree (loaded dynamically from json/ecosystem.json)
+const ecosystemNodeRegistry = new Map();
+let ecosystemTreeLoaded = false;
+
+function createEcosystemNodeButton(node, { isRoot = false, isParent = false } = {}) {
+    const nodeId = `eco-${ecosystemNodeRegistry.size}`;
+    ecosystemNodeRegistry.set(nodeId, node);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = isRoot
+        ? 'tree-root-badge tree-node-btn'
+        : `tree-node tree-node-btn${isParent ? ' tree-parent' : ''}`;
+    btn.dataset.ecoId = nodeId;
+    if (node.tag) btn.dataset.projectTag = node.tag;
+    btn.setAttribute('aria-label', `Open details for ${node.name}`);
+
+    if (node.icon) {
+        const icon = document.createElement('i');
+        icon.className = node.icon;
+        icon.setAttribute('aria-hidden', 'true');
+        btn.appendChild(icon);
+        btn.appendChild(document.createTextNode(' '));
+    }
+
+    const label = document.createElement('span');
+    label.className = 'tree-node-label';
+    label.textContent = node.name;
+    btn.appendChild(label);
+
+    const indicator = document.createElement('i');
+    indicator.className = 'fa-solid fa-arrow-up-right-from-square tree-node-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    btn.appendChild(indicator);
+
+    return btn;
+}
+
+function buildEcosystemBranch(nodes) {
+    const ul = document.createElement('ul');
+    nodes.forEach(node => {
+        const li = document.createElement('li');
+        const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+        if (hasChildren) li.className = 'has-children';
+
+        li.appendChild(createEcosystemNodeButton(node, { isParent: hasChildren }));
+
+        if (hasChildren) {
+            li.appendChild(buildEcosystemBranch(node.children));
+        }
+        ul.appendChild(li);
+    });
+    return ul;
+}
+
+async function initEcosystemTree() {
+    if (ecosystemTreeLoaded) return;
+    const card = document.getElementById('ecosystemTreeCard');
+    const rootContainer = document.getElementById('ecosystemTreeRoot');
+    const treeList = document.getElementById('ecosystemTree');
+    if (!card || !rootContainer || !treeList) return;
+
+    ecosystemTreeLoaded = true;
+
+    try {
+        const response = await fetch('json/ecosystem.json');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+
+        ecosystemNodeRegistry.clear();
+        rootContainer.innerHTML = '';
+        treeList.innerHTML = '';
+
+        rootContainer.appendChild(createEcosystemNodeButton(data, { isRoot: true }));
+
+        if (Array.isArray(data.children)) {
+            const fragment = document.createDocumentFragment();
+            data.children.forEach(child => {
+                const li = document.createElement('li');
+                const hasChildren = Array.isArray(child.children) && child.children.length > 0;
+                if (hasChildren) li.className = 'has-children';
+
+                li.appendChild(createEcosystemNodeButton(child, { isParent: hasChildren }));
+
+                if (hasChildren) {
+                    li.appendChild(buildEcosystemBranch(child.children));
+                }
+                fragment.appendChild(li);
+            });
+            treeList.appendChild(fragment);
+        }
+
+        if (!card.dataset.clickBound) {
+            card.dataset.clickBound = 'true';
+            card.addEventListener('click', (e) => {
+                const btn = e.target.closest('button.tree-node-btn[data-eco-id]');
+                if (!btn) return;
+                const node = ecosystemNodeRegistry.get(btn.dataset.ecoId);
+                if (!node) return;
+                const matched = node.tag ? primaryProjects.find(p => p.tag === node.tag) : null;
+                if (matched) {
+                    openInitiativeModal(matched.tag);
+                } else {
+                    openInitiativeModal({
+                        name: node.name,
+                        icon: node.icon || 'fa-solid fa-diagram-project',
+                        category: node.category || 'Ecosystem Node',
+                        motto: node.motto || '',
+                        description: node.description || 'Part of the oU1TS student-led open-source ecosystem.',
+                        url: node.url || '#',
+                        platforms: node.platforms || {}
+                    });
+                }
+            });
+        }
+    } catch (err) {
+        ecosystemTreeLoaded = false;
+        console.error('Failed to load ecosystem tree from json/ecosystem.json:', err);
+        treeList.innerHTML = '';
+        const fallbackLi = document.createElement('li');
+        const fallbackMsg = document.createElement('span');
+        fallbackMsg.className = 'tree-node';
+        fallbackMsg.textContent = 'Unable to load ecosystem structure right now.';
+        fallbackLi.appendChild(fallbackMsg);
+        treeList.appendChild(fallbackLi);
+    }
 }
 
 // Initiative Detail Modal State & Helpers
-function openInitiativeModal(tag) {
+function openInitiativeModal(projectOrTag) {
     const modal = document.getElementById('initiativeDetailModal');
     if (!modal) return;
 
-    const project = primaryProjects.find(p => p.tag === tag);
+    const project = typeof projectOrTag === 'object' && projectOrTag !== null
+        ? projectOrTag
+        : primaryProjects.find(p => p.tag === projectOrTag);
     if (!project) return;
 
     const banner = document.getElementById('initiativeModalBanner');
@@ -503,7 +636,7 @@ function openInitiativeModal(tag) {
         }
     }
 
-    if (iconEl) iconEl.innerHTML = `<i class="${project.icon}"></i>`;
+    if (iconEl) iconEl.innerHTML = `<i class="${escapeHtml(project.icon)}"></i>`;
     if (categoryEl) categoryEl.textContent = project.category || 'Initiative';
     if (titleEl) titleEl.textContent = project.name;
 

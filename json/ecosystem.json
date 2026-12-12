@@ -1,0 +1,233 @@
+{
+  "name": "oU1TS Ecosystem (oU1TS Community)",
+  "icon": "fa-solid fa-diagram-project",
+  "category": "Ecosystem Core",
+  "motto": "Our Community, Our Ecosystem",
+  "description": "An interdependent, student-led open-source community network connecting academic guilds, dev labs, research wings, and campus utilities across UITS.",
+  "url": "https://ou1ts.github.io/portal",
+  "platforms": {
+    "facebook": "https://facebook.com/groups/1074592960836263/",
+    "discord": "https://discord.gg/BdmArz6FHY",
+    "whatsapp": "https://chat.whatsapp.com/JuETi70a7DeIk3gq3YSTea",
+    "telegram": "https://t.me/s/oUITS_ORnU",
+    "github": "https://github.com/oU1TS"
+  },
+  "children": [
+    {
+      "name": "Admin Help - oU1TS",
+      "tag": "admin-help",
+      "icon": "fa-solid fa-headset"
+    },
+    {
+      "name": "Collab Lounge | oU1TS",
+      "icon": "fa-solid fa-people-group",
+      "category": "Community Space",
+      "motto": "Cross-Guild Collaboration & Hangout",
+      "description": "General collaboration lounge for cross-wing coordination, introductions, open discussions, and community networking across oU1TS.",
+      "url": "#",
+      "platforms": {
+        "facebook": "https://facebook.com/groups/1074592960836263/",
+        "discord": "https://discord.gg/BdmArz6FHY"
+      }
+    },
+    {
+      "name": "CS_debug",
+      "tag": "cs-debug",
+      "icon": "fa-solid fa-bug",
+      "children": [
+        {
+          "name": "Project Hub",
+          "tag": "portal",
+          "icon": "fa-solid fa-globe"
+        },
+        {
+          "name": "Project Planning Group",
+          "tag": "planning",
+          "icon": "fa-solid fa-diagram-project"
+        }
+      ]
+    },
+    {
+      "name": "UITS_Course_Mastery",
+      "tag": "course",
+      "icon": "fa-regular fa-compass",
+      "children": [
+        {
+          "name": "UITS Qbank",
+          "tag": "qbank",
+          "icon": "fa-solid fa-file-circle-question"
+        },
+        {
+          "name": "Resource Archiver",
+          "tag": "archive",
+          "icon": "fa-solid fa-boxes-packing"
+        },
+        {
+          "name": "Academic Scheduler",
+          "tag": "scheduler",
+          "icon": "fa-solid fa-calendar-days"
+        }
+      ]
+    },
+    {
+      "name": "UITS_Dev_Labs",
+      "tag": "dev",
+      "icon": "fa-solid fa-code",
+      "children": [
+        {
+          "name": "Web Dev | App, API, UI/UX",
+          "icon": "fa-solid fa-laptop-code",
+          "category": "Dev Labs Wing",
+          "motto": "Full-Stack, Mobile & Design Craft",
+          "description": "Focused track under UITS_Dev_Labs covering web applications, mobile apps, REST/GraphQL APIs, and UI/UX design workflows.",
+          "url": "https://ou1ts.github.io/dev/",
+          "platforms": {
+            "facebook": "https://facebook.com/groups/1074592960836263/",
+            "discord": "https://discord.gg/BdmArz6FHY",
+            "github": "https://github.com/oU1TS"
+          }
+        },
+        {
+          "name": "Game Dev | Modding, Anti-cheat, AR, VR",
+          "icon": "fa-solid fa-vr-cardboard",
+          "category": "Dev Labs Wing",
+          "motto": "Interactive Worlds & Systems Engineering",
+          "description": "Specialized track under UITS_Dev_Labs exploring game development, modding, anti-cheat engineering, and AR/VR experiences.",
+          "url": "https://ou1ts.github.io/dev/",
+          "platforms": {
+            "facebook": "https://facebook.com/groups/1074592960836263/",
+            "discord": "https://discord.gg/BdmArz6FHY",
+            "github": "https://github.com/oU1TS"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UITS_Event_Raiders",
+      "tag": "events",
+      "icon": "fa-solid fa-location-dot",
+      "children": [
+        {
+          "name": "Olympiad Prep Zone - UITS",
+          "tag": "olympiad",
+          "icon": "fa-solid fa-trophy"
+        },
+        {
+          "name": "IoT, Robotics, Automation, R&D",
+          "tag": "iot",
+          "icon": "fa-solid fa-microchip"
+        },
+        {
+          "name": "Penguins_Cafe_UITS",
+          "tag": "penguins",
+          "icon": "fa-brands fa-linux"
+        },
+        {
+          "name": "Event Volunteers",
+          "icon": "fa-solid fa-hand-holding-heart",
+          "category": "Event Raiders Wing",
+          "motto": "On-Ground Coordination & Support",
+          "description": "Student volunteer crew under UITS_Event_Raiders assisting with hackathon logistics, workshops, symposiums, and campus event operations.",
+          "url": "https://ou1ts.github.io/events/",
+          "platforms": {
+            "facebook": "https://facebook.com/groups/1074592960836263/",
+            "discord": "https://discord.gg/BdmArz6FHY"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UITS_Job_Hunters",
+      "tag": "job",
+      "icon": "fa-solid fa-briefcase"
+    },
+    {
+      "name": "UITS_Researchers",
+      "tag": "researchers",
+      "icon": "fa-solid fa-microscope",
+      "children": [
+        {
+          "name": "AI, ML, Automation, Agents",
+          "tag": "aiml",
+          "icon": "fa-solid fa-brain"
+        }
+      ]
+    },
+    {
+      "name": "oU1TS Publications",
+      "icon": "fa-solid fa-book-open-reader",
+      "category": "Publications",
+      "motto": "Documenting Knowledge for Every Batch",
+      "description": "Editorial and documentation umbrella hosting student-authored guides, technical notes, and the oU1TS Wiki.",
+      "url": "wiki.html",
+      "platforms": {
+        "facebook": "https://facebook.com/groups/1074592960836263/",
+        "discord": "https://discord.gg/BdmArz6FHY",
+        "github": "https://github.com/oU1TS"
+      },
+      "children": [
+        {
+          "name": "Wiki",
+          "tag": "wiki",
+          "icon": "fa-solid fa-book"
+        }
+      ]
+    },
+    {
+      "name": "BloodDonationProgress",
+      "tag": "blood",
+      "icon": "fa-solid fa-droplet"
+    },
+    {
+      "name": "Bus Tracker",
+      "tag": "bus",
+      "icon": "fa-solid fa-van-shuttle"
+    },
+    {
+      "name": "Resale Hub",
+      "icon": "fa-solid fa-store",
+      "category": "Campus Marketplace",
+      "motto": "Buy, Sell & Swap Within UITS",
+      "description": "Peer-to-peer student marketplace for books, electronics, dorm essentials, and second-hand academic gear within the UITS community.",
+      "url": "#",
+      "platforms": {
+        "facebook": "https://facebook.com/groups/1074592960836263/",
+        "discord": "https://discord.gg/BdmArz6FHY"
+      }
+    },
+    {
+      "name": "UITS Poets Society",
+      "tag": "poets-society",
+      "icon": "fa-solid fa-feather-pointed",
+      "children": [
+        {
+          "name": "English Enthusiasts, UITS",
+          "tag": "english",
+          "icon": "fa-regular fa-comments"
+        },
+        {
+          "name": "The Diplomat's Bench",
+          "icon": "fa-solid fa-scale-balanced",
+          "category": "Poets Society Wing",
+          "motto": "Debate, Diplomacy & Articulation",
+          "description": "Forum under UITS Poets Society focused on Model UN, structured debate, diplomacy, and persuasive public speaking.",
+          "url": "#",
+          "platforms": {
+            "facebook": "https://facebook.com/groups/1074592960836263/",
+            "discord": "https://discord.gg/BdmArz6FHY"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UITS_Esports_Alliance",
+      "tag": "esports",
+      "icon": "fa-solid fa-gamepad"
+    },
+    {
+      "name": "Gym_Enthusiasts",
+      "tag": "gym",
+      "icon": "fa-solid fa-dumbbell"
+    }
+  ]
+}

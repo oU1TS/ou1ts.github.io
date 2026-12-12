@@ -1,6 +1,19 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
 
+# 12.12.26
+
+### **Dynamic JSON-Driven Ecosystem Tree**
+- **Ecosystem Data Schema ([`json/ecosystem.json`](json/ecosystem.json))**:
+  - Created `json/ecosystem.json` as the single source of truth for the `oU1TS Ecosystem (oU1TS Community)` tree (31 nodes total), including the latest hierarchy (`Admin Help - oU1TS`, `Collab Lounge | oU1TS`, `CS_debug` -> `Project Hub` & `Project Planning Group`, `UITS_Course_Mastery` -> `UITS Qbank`, `Resource Archiver`, `Academic Scheduler`, `UITS_Dev_Labs` -> `Web Dev | App, API, UI/UX` & `Game Dev | Modding, Anti-cheat, AR, VR`, `UITS_Event_Raiders` -> `Olympiad Prep Zone - UITS`, `IoT, Robotics, Automation, R&D`, `Penguins_Cafe_UITS`, `Event Volunteers`, `UITS_Job_Hunters`, `UITS_Researchers` -> `AI, ML, Automation, Agents`, `oU1TS Publications` -> `Wiki`, `BloodDonationProgress`, `Bus Tracker`, `Resale Hub`, `UITS Poets Society` -> `English Enthusiasts, UITS` & `The Diplomat's Bench`, `UITS_Esports_Alliance`, and `Gym_Enthusiasts`).
+  - Mapped matching nodes to existing `primaryProjects` tags and provided fallback metadata (icon, category, motto, description, URL, and platform links) for standalone/root nodes.
+- **Dynamic Tree Rendering & Clickable Nodes ([`index.html`](index.html#L147-L154), [`index.js`](index.js), [`index.css`](index.css#L992-L1107))**:
+  - Replaced the hardcoded `.ecosystem-tree` HTML list in `#projects` with dynamic `#ecosystemTreeRoot` and `#ecosystemTree` containers.
+  - Added `createEcosystemNodeButton()`, `buildEcosystemBranch()`, and lazy-loaded `initEcosystemTree()` (called from `ensureProjectsInitialized()`) to fetch `json/ecosystem.json`, render accessible `<button type="button">` nodes using safe DOM APIs, and handle click delegation via `openInitiativeModal()`.
+  - Extended `openInitiativeModal(projectOrTag)` to accept either a `primaryProjects` tag string or a fallback JSON node object, and escaped `project.icon` with `escapeHtml()`.
+  - Updated `.tree-root-badge` and `.tree-node` styles for button interaction, keyboard focus rings, and a subtle hover/focus external-link affordance (`.tree-node-indicator`).
+
+
 # 08.12.26
 
 ### **Guides Page (`#guides`)**

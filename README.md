@@ -46,6 +46,8 @@ The primary ecosystem website operates as a high-performance, dependency-light *
 - **Primary Projects Scroller & Initiative Detail Modal:**
   - 4-row infinite carousel grid covering **23 student initiatives** with compact desktop spacing, subtle background previews from `doc/image/`, and custom touch/mouse drag & arrow-button inertia with physics momentum glide decay.
   - Interactive **Initiative Detail Modal** (`#initiativeDetailModal`) displaying each initiative's background artwork, motto, description, primary website link, and related community platform links (Facebook, Discord, WhatsApp, Telegram, GitHub).
+  - **Dynamic Ecosystem Structure Tree**: Lazy-loaded from [`json/ecosystem.json`](json/ecosystem.json) into `#ecosystemTree`, rendering every community node as a keyboard-accessible clickable button wired to `#initiativeDetailModal`.
+  - **Guides Page (`#guides`)**: Dedicated SPA section with live search and category filter pills (`All`, `General Guides`, `Senior Guides`).
   - Embedded direct repository **Source Code** and rendered **Documentation** links in the About section footer.
 - **Automated CI/CD & Deployment:**
   - Automated build script (`scripts/build-env.js`) injecting environment variables into `env-config.js`.
@@ -62,6 +64,8 @@ The primary ecosystem website operates as a high-performance, dependency-light *
 ├── index.js                     # SPA routing, Supabase auth, profile editor, custom select & metrics engine
 ├── wiki.html                    # Interactive student repository showcase and directory wiki
 ├── netlify.toml                 # Netlify deployment configuration & automated build trigger
+├── json/
+│   └── ecosystem.json           # Hierarchical data source for the clickable ecosystem tree
 ├── scripts/
 │   └── build-env.js             # Environment injector generating env-config.js in CI/CD pipelines
 ├── .github/workflows/
