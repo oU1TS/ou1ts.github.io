@@ -2514,8 +2514,9 @@ function updateSocialLink(id, value, isHandle = false) {
 }
 
 // Populate views
-function populateProfileUI(profile) {
+function populateProfileUI(profile, options = {}) {
     if (!profile) return;
+    const { preserveForm = false } = options;
 
     const displayName = document.getElementById('displayName');
     const displayDeptAndBatch = document.getElementById('displayDeptAndBatch');
@@ -2557,6 +2558,8 @@ function populateProfileUI(profile) {
     updateSocialLink('linkTelegram', profile.social_telegram);
     updateSocialLink('linkDiscord', profile.social_discord, true);
 
+    if (preserveForm) return;
+
     // Form inputs
     const editName = document.getElementById('editName');
     const editStudentId = document.getElementById('editStudentId');
@@ -2592,31 +2595,39 @@ function populateProfileUI(profile) {
 let currentSessionUser = null;
 
 // Sync session and toggle profile/login sections
-async function syncAuthStatus(redirectHash = null, sessionOverride = null) {
+async function syncAuthStatus(redirectHash = null, sessionOverride = null, options = {}) {
     try {
+        const previousUserId = currentSessionUser ? currentSessionUser.id : null;
         currentSessionUser = await getCurrentUser(sessionOverride);
         const isLoggedIn = !!currentSessionUser;
+        const isSameUser = Boolean(isLoggedIn && previousUserId && currentSessionUser.id === previousUserId);
         updateNavLinksForAuth(isLoggedIn);
 
         const hash = window.location.hash || '#home';
 
         if (isLoggedIn) {
-            populateProfileUI(currentSessionUser);
-            updateAggregateMetricsDisplay();
-            renderProjectMetricsDashboard();
-            fetchProjectMetricsFromDB();
-
-            const isComplete = isProfileComplete(currentSessionUser);
             const profileReadView = document.getElementById('profileReadView');
             const profileEditForm = document.getElementById('profileEditForm');
             const cancelEditBtn = document.getElementById('cancelEditBtn');
             const incompleteBanner = document.getElementById('incompleteProfileBanner');
+            const isEditingProfile = Boolean(profileEditForm && profileEditForm.style.display === 'block');
+            const shouldPreserveForm = !options.forceResetForm && isEditingProfile && isSameUser;
+
+            populateProfileUI(currentSessionUser, { preserveForm: shouldPreserveForm });
+
+            if (!isSameUser || options.refreshMetrics) {
+                updateAggregateMetricsDisplay();
+                renderProjectMetricsDashboard();
+                fetchProjectMetricsFromDB();
+            }
+
+            const isComplete = isProfileComplete(currentSessionUser);
 
             // Show gentle warning if profile is incomplete, but ALWAYS present the profile card
             if (incompleteBanner) {
                 incompleteBanner.style.display = isComplete ? 'none' : 'block';
             }
-            if (profileReadView && profileEditForm) {
+            if (profileReadView && profileEditForm && !shouldPreserveForm) {
                 profileReadView.style.display = 'block';
                 profileEditForm.style.display = 'none';
             }
@@ -2624,7 +2635,7 @@ async function syncAuthStatus(redirectHash = null, sessionOverride = null) {
                 cancelEditBtn.style.display = 'inline-flex';
             }
 
-            if (redirectHash) {
+            if (redirectHash && redirectHash !== hash) {
                 if (window.switchTab) window.switchTab(redirectHash);
             } else if (hash === '#auth') {
                 // If on login view while active, move to profile
@@ -2688,13 +2699,21 @@ async function initAuthSystem() {
 
                     const syncAuthenticatedSession = (activeSession) => {
                         const isAuthCallback = window.location.search.includes('code=') || window.location.hash.includes('access_token=');
+                        const activeUserId = activeSession && activeSession.user ? activeSession.user.id : null;
+
+                        // Supabase re-emits SIGNED_IN / INITIAL_SESSION on browser tab visibility changes;
+                        // skip redundant re-syncs for the already-active user so profile edits and state are preserved.
+                        if (!isAuthCallback && activeUserId && currentSessionUser && currentSessionUser.id === activeUserId) {
+                            return;
+                        }
+
                         if (window.location.search.includes('code=')) {
                             try {
                                 window.history.replaceState(null, document.title, window.location.pathname + '#profile');
                             } catch (e) { }
                         }
                         const currentHash = window.location.hash;
-                        const shouldRedirectToProfile = isAuthCallback || currentHash === '#auth' || currentHash === '#profile';
+                        const shouldRedirectToProfile = isAuthCallback || currentHash === '#auth';
                         setTimeout(() => syncAuthStatus(shouldRedirectToProfile ? '#profile' : null, activeSession), 0);
                     };
 
@@ -2709,7 +2728,11 @@ async function initAuthSystem() {
                     } else if (event === 'SIGNED_OUT') {
                         setTimeout(() => syncAuthStatus('#home', null), 0);
                     } else if (event === 'TOKEN_REFRESHED') {
-                        setTimeout(() => syncAuthStatus(null, session), 0);
+                        // Silently keep the refreshed token without reloading profile UI or wiping unsaved edits
+                        const refreshedUserId = session && session.user ? session.user.id : null;
+                        if (!currentSessionUser || (refreshedUserId && currentSessionUser.id !== refreshedUserId)) {
+                            setTimeout(() => syncAuthStatus(null, session), 0);
+                        }
                     } else {
                         setTimeout(() => syncAuthStatus(null, session), 0);
                     }

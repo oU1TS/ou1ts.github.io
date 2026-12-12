@@ -3,6 +3,13 @@
 
 # 12.12.26
 
+### **Fix Profile Page Reload & Data Loss on Tab Switch**
+- **Auth State Event Deduplication & Form Preservation ([`index.js`](index.js))**:
+  - Updated `supabaseClient.auth.onAuthStateChange()` to skip redundant `SIGNED_IN`, `INITIAL_SESSION`, and `TOKEN_REFRESHED` re-syncs when the already-authenticated user ID matches `currentSessionUser.id` (outside OAuth callbacks), preventing Supabase's tab-visibility session recovery from reloading the profile view when returning to the browser tab.
+  - Restricted `syncAuthenticatedSession()` redirection to `isAuthCallback || currentHash === '#auth'` so already being on `#profile` no longer calls `window.switchTab('#profile')` (which reset scroll position and pushed duplicate history states).
+  - Updated `syncAuthStatus(redirectHash, sessionOverride, options)` to detect same-user re-syncs and active `#profileEditForm` editing state, preserving unsaved form inputs, keeping the edit form open, and avoiding unnecessary `#projectMetricsGrid` re-renders and duplicate `fetchProjectMetricsFromDB()` calls.
+  - Added `{ preserveForm = false }` support to `populateProfileUI(profile, options)` so read-only display fields can refresh safely without overwriting in-progress input values.
+
 ### **Dynamic JSON-Driven Ecosystem Tree**
 - **Ecosystem Data Schema ([`json/ecosystem.json`](json/ecosystem.json))**:
   - Created `json/ecosystem.json` as the single source of truth for the `oU1TS Ecosystem (oU1TS Community)` tree (31 nodes total), including the latest hierarchy (`Admin Help - oU1TS`, `Collab Lounge | oU1TS`, `CS_debug` -> `Project Hub` & `Project Planning Group`, `UITS_Course_Mastery` -> `UITS Qbank`, `Resource Archiver`, `Academic Scheduler`, `UITS_Dev_Labs` -> `Web Dev | App, API, UI/UX` & `Game Dev | Modding, Anti-cheat, AR, VR`, `UITS_Event_Raiders` -> `Olympiad Prep Zone - UITS`, `IoT, Robotics, Automation, R&D`, `Penguins_Cafe_UITS`, `Event Volunteers`, `UITS_Job_Hunters`, `UITS_Researchers` -> `AI, ML, Automation, Agents`, `oU1TS Publications` -> `Wiki`, `BloodDonationProgress`, `Bus Tracker`, `Resale Hub`, `UITS Poets Society` -> `English Enthusiasts, UITS` & `The Diplomat's Bench`, `UITS_Esports_Alliance`, and `Gym_Enthusiasts`).
